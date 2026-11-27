@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 2: Challenge Time! (Page 11) - الدرس التفاعلي الناطق</title>
+    <!-- تحميل مكتبة Tailwind CSS للتصميم العصري المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خطوط عربية وإنجليزية واضحة ومناسبة للأطفال -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f8fafc;
+            background-image:
+                radial-gradient(at 10% 10%, rgba(186, 230, 253, 0.55) 0px, transparent 50%),
+                radial-gradient(at 90% 15%, rgba(217, 249, 157, 0.5) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(254, 240, 138, 0.45) 0px, transparent 50%),
+                radial-gradient(at 15% 85%, rgba(167, 243, 208, 0.45) 0px, transparent 50%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230284c7' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+        .en-text {
+            font-family: 'Fredoka', 'Inter', sans-serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.8; }
+            50% { transform: scale(1.15); opacity: 0.3; }
+            100% { transform: scale(0.85); opacity: 0.8; }
+        }
+        .speaking-ring {
+            animation: pulse-ring 1.5s infinite ease-in-out;
+        }
+        @keyframes swim-slow {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            50% { transform: translateX(8px) translateY(-4px); }
+        }
+        .animate-swim {
+            animation: swim-slow 6s ease-in-out infinite;
+        }
+        @keyframes swim-reverse {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            50% { transform: translateX(-7px) translateY(3px); }
+        }
+        .animate-swim-rev {
+            animation: swim-reverse 7s ease-in-out infinite;
+        }
+        @keyframes bubble-rise {
+            0% { transform: translateY(0px); opacity: 0.7; }
+            100% { transform: translateY(-28px); opacity: 0.1; }
+        }
+        .animate-bubble {
+            animation: bubble-rise 4.5s ease-in-out infinite;
+        }
+        .audio-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+        .audio-btn:hover {
+            transform: scale(1.06);
+        }
+        .audio-btn:active {
+            transform: scale(0.95);
+        }
+        .clickable-phrase {
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .clickable-phrase:hover {
+            transform: scale(1.02);
+        }
+        .shake {
+            animation: shake 0.4s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        /* تظليل البطاقة أو السطر النشط أثناء قراءة المعلمة */
+        .active-reading-box {
+            background-color: #fef9c3 !important;
+            border-color: #f59e0b !important;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35), 0 10px 18px -3px rgba(245, 158, 11, 0.22) !important;
+            transform: scale(1.02);
+            transition: all 0.25s ease;
+        }
+        .active-reading-text {
+            background: linear-gradient(120deg, #fde047 0%, #fef08a 100%);
+            padding: 2px 8px;
+            border-radius: 8px;
+            color: #78350f !important;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+            transition: all 0.25s ease;
+        }
+        /* فقاعة الكلام داخل حوض الأسماك */
+        .speech-bubble {
+            position: relative;
+        }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 8px 0 8px;
+            border-style: solid;
+            border-color: #ffffff transparent transparent transparent;
+            filter: drop-shadow(0 2px 1px rgba(15, 23, 42, 0.18));
+        }
+        .speech-bubble.active-reading-box::after {
+            border-color: #fef9c3 transparent transparent transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 pb-20">
+
+    <!-- شريط علوي ثابت يوضح عنوان الدرس وأدوات التحكم بنفس الصوت التعليمي الهادئ -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-lime-200">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- عنوان الدرس -->
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="speakText('Unit 2. Challenge Time! My Opinion.')" class="audio-btn bg-gradient-to-r from-lime-500 via-emerald-500 to-teal-600 text-white px-5 py-1.5 rounded-full font-bold text-lg sm:text-xl shadow-md flex items-center gap-2" title="اضغط لسماع العنوان">
+                    <span class="en-text">Challenge Time!</span>
+                    <i class="fa-solid fa-trophy text-yellow-200 text-base"></i>
+                </button>
+                <span class="hidden md:inline-block text-sm font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                    الصفحة 11 • وقت التحدي (رأيي الشخصي)
+                </span>
+            </div>
+
+            <!-- مؤشر المعلمة الصوتية (نفس نظام الصوت التعليمي الهادئ تماماً) -->
+            <div id="teacher-status-box" class="flex flex-wrap items-center gap-2.5 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full shadow-inner">
+                <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-teal-600 text-white shrink-0">
+                    <span id="teacher-pulse" class="hidden absolute inset-0 rounded-full bg-teal-400 speaking-ring"></span>
+                    <i class="fa-solid fa-chalkboard-user relative z-10 text-sm"></i>
+                </div>
+                <div class="text-xs sm:text-sm">
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-teal-700">
+                        <span>الصوت:</span>
+                        <select id="teacher-voice-select" onchange="changeTeacherVoice(this.value)" class="bg-white/90 border border-teal-300 rounded-lg px-2 py-0.5 text-[11px] font-bold text-teal-900 focus:outline-none cursor-pointer">
+                            <option value="calm-female" selected>معلمة هادئة (صوت تعليمي 0.76x)</option>
+                            <option value="calm-male">معلم هادئ (صوت تعليمي 0.76x)</option>
+                        </select>
+                        <button type="button" onclick="toggleSpeechSpeed()" id="speed-toggle-btn" class="bg-white/90 hover:bg-teal-100 border border-teal-300 rounded-lg px-2 py-0.5 text-[11px] font-bold text-teal-900 transition cursor-pointer" title="تبديل سرعة النطق للتدريب">
+                            <i class="fa-solid fa-gauge-high text-teal-600"></i> <span id="speed-label">هادئ (0.76x)</span>
+                        </button>
+                    </div>
+                </div>
+                <button type="button" onclick="stopAudio()" id="stop-audio-btn" class="hidden mr-1 bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1 rounded-full text-xs font-bold transition">
+                    <i class="fa-solid fa-stop"></i> إيقاف
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- مؤشر القراءة الحي -->
+    <div id="liveReadingToast" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 bg-slate-900/95 backdrop-blur-md text-white px-5 py-2.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-8 max-w-[94vw]">
+        <div class="w-3 h-3 rounded-full bg-emerald-400 animate-ping flex-shrink-0"></div>
+        <div class="truncate" dir="ltr">
+            <span id="toastRateLabel" class="text-[11px] text-slate-400 block font-sans">Calm Educational Voice (0.76x):</span>
+            <span id="toastWord" class="en-text font-black text-amber-300 text-base sm:text-lg tracking-wide">...</span>
+        </div>
+    </div>
+
+    <!-- صندوق الإشعارات اللطيف للأطفال -->
+    <div id="toast-message" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 hidden bg-slate-800 text-white px-6 py-3 rounded-2xl shadow-xl font-bold text-sm flex items-center gap-2 transition-all">
+        <i class="fa-solid fa-sparkles text-yellow-400"></i>
+        <span id="toast-text">أحسنت!</span>
+    </div>
+
+    <!-- المحتوى الرئيسي للدرس -->
+    <main class="max-w-5xl mx-auto px-4 pt-6 space-y-9">
+
+        <!-- ========================================== -->
+        <!-- القسم الأول (تمرين 3): Challenge Time! - My Opinion -->
+        <!-- ========================================== -->
+        <section class="bg-white rounded-3xl shadow-lg border-2 border-lime-200 overflow-hidden">
+            <!-- رأس القسم -->
+            <div dir="ltr" class="bg-gradient-to-r from-lime-500 via-emerald-500 to-sky-500 p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-white">
+                <div class="flex items-center gap-3 clickable-phrase" onclick="speakText('Challenge Time! 3. My Opinion. Can you use the pictures from Exercise 1 to say three sentences about sea animals?')">
+                    <span class="bg-white text-lime-600 w-9 h-9 rounded-full flex items-center justify-center font-extrabold text-xl shadow shrink-0">3</span>
+                    <div>
+                        <h1 class="en-text text-xl sm:text-2xl font-extrabold tracking-wide leading-tight">Challenge Time! • My Opinion</h1>
+                        <p dir="rtl" class="text-xs text-lime-50 font-semibold text-left">وقت التحدي! • التعبير عن رأيي حول الحيوانات البحرية</p>
+                    </div>
+                </div>
+                <button type="button" dir="rtl" onclick="speakSequence(exampleSentences)" class="audio-btn ml-auto bg-white/25 hover:bg-white/35 text-white border border-white/40 px-4 py-1.5 rounded-full text-sm font-bold flex items-center gap-2 backdrop-blur-sm">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>استمع للأمثلة (3)</span>
+                </button>
+            </div>
+
+            <!-- نص السؤال وسحابة الأمثلة كما في صفحة 11 تماماً -->
+            <div class="p-5 sm:p-6 bg-gradient-to-b from-lime-50/60 to-white border-b border-lime-100">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <!-- سؤال التمرين -->
+                    <div id="prompt-box" dir="ltr" data-speak="Can you use the pictures from Exercise 1 to say three sentences about sea animals?" class="sentence-box lg:col-span-5 bg-white rounded-2xl p-4 sm:p-5 border-2 border-indigo-100 shadow-sm space-y-2.5">
+                        <div class="relative flex items-center justify-center min-h-[2rem]">
+                            <span class="en-text text-sm font-extrabold text-lime-600 bg-lime-50 border border-lime-200 px-3 py-0.5 rounded-full">My Opinion</span>
+                            <button type="button" onclick="speakText('Can you use the pictures from Exercise 1 to say three sentences about sea animals?', null, false, 'prompt-box')" class="audio-btn absolute right-0 w-8 h-8 rounded-full bg-indigo-100 hover:bg-indigo-200 text-indigo-700 flex items-center justify-center" title="استمع للسؤال">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                        </div>
+                        <p class="sentence-text en-text text-lg sm:text-xl font-bold text-indigo-900 leading-snug">
+                            Can you use the pictures from Exercise 1 to say three sentences about sea animals?
+                        </p>
+                        <p dir="rtl" class="text-xs sm:text-sm text-slate-600 font-bold text-center pt-1.5 border-t border-slate-100">
+                            هل يمكنك استخدام صور التمرين الأول لتقول ثلاث جمل عن الحيوانات البحرية؟
+                        </p>
+                    </div>
+
+                    <!-- سحابة الأمثلة (Example) -->
+                    <div class="lg:col-span-7 bg-gradient-to-br from-sky-50 via-white to-amber-50/70 rounded-3xl p-4 sm:p-5 border-2 border-sky-200 shadow-sm space-y-3">
+                        <div dir="ltr" class="flex items-center justify-between">
+                            <span class="en-text text-base sm:text-lg font-extrabold text-sky-900 flex items-center gap-2">
+                                <i class="fa-solid fa-cloud text-sky-400"></i>
+                                <span>Example:</span>
+                            </span>
+                            <button type="button" dir="rtl" onclick="speakSequence(exampleSentences)" class="audio-btn bg-sky-100 hover:bg-sky-200 text-sky-800 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1.5">
+                                <i class="fa-solid fa-headphones"></i>
+                                <span>قراءة الأمثلة</span>
+                            </button>
+                        </div>
+
+                        <div class="space-y-2.5">
+                            <!-- مثال 1 -->
+                            <div id="ex-1" dir="ltr" data-speak="I think a seahorse is cute." class="sentence-box bg-white rounded-2xl px-3.5 py-2.5 border border-sky-100 hover:border-sky-300 flex items-center justify-between gap-2 transition-all">
+                                <div class="flex-1">
+                                    <p class="sentence-text en-text text-base sm:text-lg font-bold text-slate-800 clickable-phrase" onclick="speakText('I think a seahorse is cute.', null, false, 'ex-1')">
+                                        <span class="text-sky-600 mr-1">1.</span> I think <span class="text-indigo-700">a seahorse</span> is <span class="text-pink-600">cute</span>.
+                                    </p>
+                                    <p dir="rtl" class="text-xs text-slate-500 font-bold text-center mt-0.5">أعتقد أن حصان البحر لطيف.</p>
+                                </div>
+                                <button type="button" onclick="speakText('I think a seahorse is cute.', null, false, 'ex-1')" class="audio-btn w-8 h-8 rounded-full bg-sky-500 hover:bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                                    <i class="fa-solid fa-volume-high text-xs"></i>
+                                </button>
+                            </div>
+
+                            <!-- مثال 2 -->
+                            <div id="ex-2" dir="ltr" data-speak="I think sharks are scary." class="sentence-box bg-white rounded-2xl px-3.5 py-2.5 border border-sky-100 hover:border-sky-300 flex items-center justify-between gap-2 transition-all">
+                                <div class="flex-1">
+                                    <p class="sentence-text en-text text-base sm:text-lg font-bold text-slate-800 clickable-phrase" onclick="speakText('I think sharks are scary.', null, false, 'ex-2')">
+                                        <span class="text-sky-600 mr-1">2.</span> I think <span class="text-teal-700">sharks</span> are <span class="text-rose-600">scary</span>.
+                                    </p>
+                                    <p dir="rtl" class="text-xs text-slate-500 font-bold text-center mt-0.5">أعتقد أن أسماك القرش مخيفة.</p>
+                                </div>
+                                <button type="button" onclick="speakText('I think sharks are scary.', null, false, 'ex-2')" class="audio-btn w-8 h-8 rounded-full bg-sky-500 hover:bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                                    <i class="fa-solid fa-volume-high text-xs"></i>
+                                </button>
+                            </div>
+
+                            <!-- مثال 3 -->
+                            <div id="ex-3" dir="ltr" data-speak="I don't think whales are fast." class="sentence-box bg-white rounded-2xl px-3.5 py-2.5 border border-sky-100 hover:border-sky-300 flex items-center justify-between gap-2 transition-all">
+                                <div class="flex-1">
+                                    <p class="sentence-text en-text text-base sm:text-lg font-bold text-slate-800 clickable-phrase" onclick="speakText('I don\'t think whales are fast.', null, false, 'ex-3')">
+                                        <span class="text-sky-600 mr-1">3.</span> I <span class="text-amber-600">don't think</span> <span class="text-teal-700">whales</span> are <span class="text-emerald-600">fast</span>.
+                                    </p>
+                                    <p dir="rtl" class="text-xs text-slate-500 font-bold text-center mt-0.5">لا أعتقد أن الحيتان سريعة.</p>
+                                </div>
+                                <button type="button" onclick="speakText('I don\'t think whales are fast.', null, false, 'ex-3')" class="audio-btn w-8 h-8 rounded-full bg-sky-500 hover:bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                                    <i class="fa-solid fa-volume-high text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط مرجعي سريع لحيوانات التمرين الأول (Exercise 1 Quick Reference) -->
+            <div class="bg-sky-50/70 border-b border-sky-100 px-5 py-3.5">
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-2.5 text-center">
+                    <span class="text-xs sm:text-sm font-extrabold text-sky-900 flex items-center justify-center gap-2 text-center">
+                        <i class="fa-solid fa-fish-fins text-sky-600"></i>
+                        <span>حيوانات التمرين الأول (اضغط على أي حيوان للاستماع وتذكّر اسمه):</span>
+                    </span>
+                </div>
+                <div dir="ltr" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
+                    <button type="button" onclick="speakSlowSentence('A seahorse is slow.', 'A seahorse, is slow.', this)" class="audio-btn bg-white hover:bg-sky-100 border border-sky-200 rounded-xl p-2.5 text-center shadow-xs flex flex-col items-center justify-between">
+                        <!-- رسمة حصان البحر الكرتونية المكبّرة بدلاً من الرمز السابق -->
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-1.5 flex items-center justify-center">
+                            <svg viewBox="30 6 165 252" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="seahorseBodyRef" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#facc15"/>
+                                        <stop offset="40%" stop-color="#f59e0b"/>
+                                        <stop offset="100%" stop-color="#ea580c"/>
+                                    </linearGradient>
+                                    <linearGradient id="seahorseBlueRef" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#38bdf8"/>
+                                        <stop offset="55%" stop-color="#0284c7"/>
+                                        <stop offset="100%" stop-color="#0369a1"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M90,44 L86,21 L102,32 L114,10 L126,30 L144,18 L143,39 L162,35 L153,54 L171,59 L157,76 L173,88 L157,103 L170,118 L154,132 L164,148 L146,159 L140,148 L135,55 Z" fill="url(#seahorseBlueRef)" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+                                <path d="M132,148 L169,133 C182,150 180,180 160,195 L130,175 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+                                <line x1="133" y1="156" x2="170" y2="152" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="133" y1="164" x2="169" y2="168" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="132" y1="172" x2="160" y2="184" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M97,118 C80,140 82,182 112,206 L126,196 C106,172 104,142 114,122 Z" fill="url(#seahorseBlueRef)" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+                                <path d="M103,121 C90,144 92,178 115,200" fill="none" stroke="#bae6fd" stroke-width="4.5" stroke-linecap="round"/>
+                                <path d="M112,203 C126,214 137,224 137,235 L146,224 C143,209 130,199 118,192 Z" fill="#0284c7"/>
+                                <path d="M94,42 C123,29 154,48 156,83 C157,106 147,122 143,140 C139,160 150,188 156,211 C162,235 145,254 120,252 C97,250 91,227 104,217 C115,210 125,219 119,227 C115,232 108,230 110,225 C102,229 105,241 118,241 C135,241 143,225 135,209 C122,188 101,175 101,148 C101,132 108,124 97,118 C104,108 112,102 114,96 C102,98 91,92 82,92 C70,92 64,105 51,103 C41,101 39,86 49,83 C60,81 70,74 76,59 C80,49 87,45 94,42 Z" fill="url(#seahorseBodyRef)" stroke="#0f172a" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+                                <path d="M90,134 Q108,136 125,135" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                                <path d="M87,150 Q108,152 128,150" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                                <path d="M90,166 Q110,168 130,165" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                                <path d="M97,182 Q115,183 133,180" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                                <path d="M108,197 Q122,197 137,193" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                                <path d="M114,96 C126,94 134,86 135,75" fill="none" stroke="#0f172a" stroke-width="3.8" stroke-linecap="round"/>
+                                <path d="M51,88 Q54,91 57,88" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+                                <ellipse cx="74" cy="60" rx="8.5" ry="11.5" fill="#bae6fd" stroke="#0f172a" stroke-width="3.8"/>
+                                <ellipse cx="72" cy="60" rx="4.8" ry="6.8" fill="#0f172a"/>
+                                <circle cx="71" cy="57" r="2.2" fill="#ffffff"/>
+                                <circle cx="99" cy="63" r="15" fill="#bae6fd" stroke="#0f172a" stroke-width="3.8"/>
+                                <circle cx="98" cy="63" r="8.8" fill="#0f172a"/>
+                                <circle cx="95" cy="59" r="3.4" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="en-text text-xs font-extrabold text-blue-900">a seahorse</div>
+                            <div class="text-[11px] font-bold text-slate-500">حصان البحر • بطيء</div>
+                        </div>
+                    </button>
+                    <button type="button" onclick="speakSlowSentence('A walrus is fat.', 'A walrus, is fat.', this)" class="audio-btn bg-white hover:bg-sky-100 border border-sky-200 rounded-xl p-2.5 text-center shadow-xs flex flex-col items-center justify-between">
+                        <!-- رسمة فظ البحر الكرتونية المكبّرة المطابقة للصورة المرفقة -->
+                        <div class="w-24 h-20 sm:w-28 sm:h-24 mx-auto mb-1.5 flex items-center justify-center">
+                            <svg viewBox="2 26 318 228" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="walrusBodyRef" x1="0.2" y1="0" x2="0.8" y2="1">
+                                        <stop offset="0%" stop-color="#b56c4b"/>
+                                        <stop offset="50%" stop-color="#965033"/>
+                                        <stop offset="100%" stop-color="#763a22"/>
+                                    </linearGradient>
+                                    <linearGradient id="walrusMuzzleRef" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#dfa680"/>
+                                        <stop offset="100%" stop-color="#be7f59"/>
+                                    </linearGradient>
+                                    <linearGradient id="walrusTuskRef" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#f8fafc"/>
+                                        <stop offset="65%" stop-color="#e2e8f0"/>
+                                        <stop offset="100%" stop-color="#cbd5e1"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- الزعنفة الأمامية اليسرى الخلفية -->
+                                <path d="M44,174 C24,180 10,188 5,198 C3,204 16,208 32,211 C46,214 58,212 66,204 Z" fill="#824127" stroke="#1c1410" stroke-width="3.6" stroke-linejoin="round"/>
+                                <path d="M12,193 Q24,191 34,192 M8,200 Q22,198 34,199" fill="none" stroke="#1c1410" stroke-width="2.4" stroke-linecap="round"/>
+                                <!-- الزعنفة الذيلية العلوية (يمين) -->
+                                <path d="M262,182 C276,174 290,162 300,152 C306,148 310,155 304,164 C312,160 318,164 314,173 C310,182 302,192 292,196 L268,196 Z" fill="#8c482d" stroke="#1c1410" stroke-width="3.6" stroke-linejoin="round"/>
+                                <!-- الزعنفة الذيلية السفلية (يمين) -->
+                                <path d="M266,192 L308,218 C312,222 308,226 300,225 L312,238 C316,244 314,248 304,246 C284,242 264,226 248,204 Z" fill="#824127" stroke="#1c1410" stroke-width="3.6" stroke-linejoin="round"/>
+                                <!-- جسم فظ البحر الممتلئ ورأسه -->
+                                <path d="M58,72 C62,42 82,32 100,34 C122,36 132,54 140,86 C144,100 154,112 166,120 C206,130 244,154 272,192 C274,198 264,205 246,210 C210,220 166,220 128,216 C92,212 60,210 44,196 C32,184 32,162 42,140 C50,122 56,104 58,72 Z" fill="url(#walrusBodyRef)" stroke="#1c1410" stroke-width="3.8" stroke-linejoin="round"/>
+                                <!-- طيات الجلد على الرقبة والظهر -->
+                                <path d="M138,90 C142,104 142,118 138,128" fill="none" stroke="#1c1410" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M166,120 C176,128 182,136 186,144" fill="none" stroke="#1c1410" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M196,134 C205,142 212,149 216,156" fill="none" stroke="#1c1410" stroke-width="2.4" stroke-linecap="round"/>
+                                <!-- الزعنفة الأمامية اليمنى (الأمامية) -->
+                                <path d="M84,154 C80,174 84,196 96,208 C110,220 132,226 150,224 C156,223 155,216 148,212 C154,210 154,204 144,200 C150,198 148,192 138,188 C128,182 120,172 114,158" fill="url(#walrusBodyRef)" stroke="#1c1410" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M124,198 Q136,203 148,212 M122,208 Q134,212 146,218" fill="none" stroke="#1c1410" stroke-width="2.4" stroke-linecap="round"/>
+                                <!-- ثنية الذقن والوجه السفلي -->
+                                <path d="M68,108 C80,116 98,116 112,108" fill="none" stroke="#1c1410" stroke-width="2.5" stroke-linecap="round"/>
+                                <!-- الفم المبتسم المفتوح واللسان الوردي -->
+                                <path d="M70,92 C76,108 94,108 100,92 Z" fill="#3f0d0c" stroke="#1c1410" stroke-width="2.8" stroke-linejoin="round"/>
+                                <path d="M75,101 Q85,95 95,101 Q85,108 75,101 Z" fill="#ef5350" stroke="#1c1410" stroke-width="1.8"/>
+                                <!-- النابان الطويلان العاجيان -->
+                                <path d="M56,91 C54,112 56,132 62,145 C65,149 68,146 68,139 L70,95 Z" fill="url(#walrusTuskRef)" stroke="#1c1410" stroke-width="3.4" stroke-linejoin="round"/>
+                                <path d="M98,96 L96,142 C96,148 100,150 104,144 C110,132 112,114 113,95 Z" fill="url(#walrusTuskRef)" stroke="#1c1410" stroke-width="3.4" stroke-linejoin="round"/>
+                                <!-- وسادتا الشارب المنتفختان -->
+                                <path d="M52,85 C50,70 68,66 84,72 C100,66 122,70 120,86 C120,99 98,101 84,92 C70,100 50,98 52,85 Z" fill="url(#walrusMuzzleRef)" stroke="#1c1410" stroke-width="3.4" stroke-linejoin="round"/>
+                                <path d="M84,74 L84,92" fill="none" stroke="#1c1410" stroke-width="2.8" stroke-linecap="round"/>
+                                <!-- الأنف البني الداكن -->
+                                <path d="M75,68 C75,62 94,62 94,68 C94,73 88,77 84,77 C80,77 75,73 75,68 Z" fill="#522312" stroke="#1c1410" stroke-width="3" stroke-linejoin="round"/>
+                                <ellipse cx="82" cy="66.5" rx="3" ry="1.4" fill="#a87058" opacity="0.55"/>
+                                <!-- العيون اللامعة اللطيفة -->
+                                <ellipse cx="71" cy="57" rx="6.2" ry="7.4" fill="#ffffff" stroke="#1c1410" stroke-width="2.6"/>
+                                <circle cx="71.5" cy="57.8" r="4.2" fill="#0f172a"/>
+                                <circle cx="70" cy="55.6" r="1.8" fill="#ffffff"/>
+                                <ellipse cx="101" cy="58" rx="6.2" ry="7.4" fill="#ffffff" stroke="#1c1410" stroke-width="2.6"/>
+                                <circle cx="100.5" cy="58.8" r="4.2" fill="#0f172a"/>
+                                <circle cx="99" cy="56.6" r="1.8" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="en-text text-xs font-extrabold text-blue-900">a walrus</div>
+                            <div class="text-[11px] font-bold text-slate-500">فظ البحر • سمين</div>
+                        </div>
+                    </button>
+                    <button type="button" onclick="speakSlowSentence('A whale is big.', 'A whale, is big.', this)" class="audio-btn bg-white hover:bg-sky-100 border border-sky-200 rounded-xl p-2.5 text-center shadow-xs flex flex-col items-center justify-between">
+                        <!-- رسمة الحوت الكرتونية المكبّرة المطابقة للصورة المرفقة -->
+                        <div class="w-24 h-20 sm:w-28 sm:h-24 mx-auto mb-1.5 flex items-center justify-center">
+                            <svg viewBox="5 15 250 225" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="whaleBlueRef" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#3b82f6"/>
+                                        <stop offset="55%" stop-color="#2563eb"/>
+                                        <stop offset="100%" stop-color="#1d4ed8"/>
+                                    </linearGradient>
+                                    <linearGradient id="whaleBellyRef" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#e0f2fe"/>
+                                        <stop offset="65%" stop-color="#bae6fd"/>
+                                        <stop offset="100%" stop-color="#7dd3fc"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M76,184 C74,205 84,225 96,227 C104,228 104,212 96,192 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+                                <path d="M26,154 C36,196 82,218 134,204 C174,193 198,162 204,124 L178,136 C152,162 118,166 96,154 C68,162 42,160 26,154 Z" fill="url(#whaleBellyRef)" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+                                <path d="M44,160 Q58,184 82,196" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                                <path d="M62,160 Q78,186 105,198" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                                <path d="M80,158 Q98,184 126,194" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                                <path d="M98,156 Q116,178 145,186" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                                <path d="M116,156 Q135,172 162,176" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                                <path d="M136,152 Q154,164 176,164" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                                <path d="M22,126 C24,84 58,64 98,74 C134,84 156,120 176,118 C192,116 198,98 192,82 C172,72 162,50 176,28 C174,48 184,64 202,68 C218,70 234,62 248,48 C246,74 230,90 208,92 C208,124 192,154 162,166 C136,176 112,170 96,154 C74,162 46,162 26,154 C14,148 12,134 22,126 Z" fill="url(#whaleBlueRef)" stroke="#0f172a" stroke-width="3.6" stroke-linejoin="round"/>
+                                <path d="M28,118 C32,86 62,72 94,79 C64,77 38,92 28,118 Z" fill="#60a5fa" opacity="0.7"/>
+                                <path d="M174,42 C172,58 182,70 198,74 C186,66 178,54 174,42 Z" fill="#1e40af" opacity="0.55"/>
+                                <path d="M206,74 C220,76 232,68 242,58 C234,74 220,84 206,84 Z" fill="#1e40af" opacity="0.45"/>
+                                <path d="M26,154 C54,162 82,160 100,145" fill="none" stroke="#0f172a" stroke-width="3.4" stroke-linecap="round"/>
+                                <path d="M93,144 Q101,142 104,149" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+                                <path d="M104,164 C116,192 138,218 156,226 C164,228 164,214 150,192 C140,176 128,164 118,158 Z" fill="url(#whaleBlueRef)" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+                                <path d="M112,166 C122,188 138,208 152,218 C142,202 130,184 120,166 Z" fill="#60a5fa" opacity="0.55"/>
+                                <ellipse cx="82" cy="118" rx="13" ry="16" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+                                <ellipse cx="84" cy="119" rx="8.5" ry="11" fill="#0284c7"/>
+                                <ellipse cx="84" cy="119" rx="5.5" ry="7.5" fill="#0f172a"/>
+                                <circle cx="81" cy="114" r="3.4" fill="#ffffff"/>
+                                <circle cx="87" cy="122" r="1.6" fill="#ffffff"/>
+                                <path d="M72,98 Q83,93 93,99" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+                                <path d="M78,137 Q94,132 108,136" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="en-text text-xs font-extrabold text-blue-900">a whale</div>
+                            <div class="text-[11px] font-bold text-slate-500">حوت • كبير</div>
+                        </div>
+                    </button>
+                    <button type="button" onclick="speakSlowSentence('Sharks are scary.', 'Sharks, are scary.', this)" class="audio-btn bg-white hover:bg-teal-50 border border-teal-200 rounded-xl p-2.5 text-center shadow-xs flex flex-col items-center justify-between">
+                        <!-- رسمة أسماك القرش الكرتونية المكبّرة المطابقة للصورة المرفقة -->
+                        <div class="w-full h-20 sm:h-24 mx-auto mb-1.5 flex items-center justify-center">
+                            <svg viewBox="6 18 334 142" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="sharkBlueRef" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#0284c7"/>
+                                        <stop offset="60%" stop-color="#0369a1"/>
+                                        <stop offset="100%" stop-color="#1e3a8a"/>
+                                    </linearGradient>
+                                    <linearGradient id="sharkBellyRef" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#f8fafc"/>
+                                        <stop offset="100%" stop-color="#cbd5e1"/>
+                                    </linearGradient>
+                                    <linearGradient id="splashWaterRef" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+                                        <stop offset="100%" stop-color="#0284c7" stop-opacity="0.25"/>
+                                    </linearGradient>
+                                    <g id="cartoonSharkRef">
+                                        <path d="M25,115 Q10,85 35,60 Q45,35 75,42 Q95,20 115,48 Q145,45 140,78 Q155,105 130,128 Q105,148 75,138 Q40,145 25,115 Z" fill="url(#splashWaterRef)"/>
+                                        <circle cx="22" cy="52" r="4" fill="#38bdf8" opacity="0.7"/>
+                                        <circle cx="138" cy="44" r="3.5" fill="#38bdf8" opacity="0.7"/>
+                                        <circle cx="148" cy="92" r="4.5" fill="#0ea5e9" opacity="0.6"/>
+                                        <circle cx="30" cy="135" r="3.5" fill="#0ea5e9" opacity="0.6"/>
+                                        <path d="M52,102 L38,136 C42,140 54,132 65,108 Z" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+                                        <path d="M68,54 C74,30 88,18 96,18 C94,32 94,46 98,58 Z" fill="url(#sharkBlueRef)" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                                        <path d="M122,74 L130,66 L132,76 Z" fill="#0369a1" stroke="#0f172a" stroke-width="2"/>
+                                        <path d="M104,104 L112,116 L118,102 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                                        <path d="M14,76 C22,106 58,116 96,104 C118,97 132,88 140,82 L134,76 C112,88 86,90 66,80 C48,88 26,86 14,76 Z" fill="url(#sharkBellyRef)" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                                        <path d="M10,66 C22,48 56,46 96,58 C118,65 130,72 140,74 L162,44 C166,42 166,48 158,68 C154,78 154,86 158,96 C162,106 160,112 154,108 L138,84 C122,94 98,100 76,92 C60,86 50,78 36,78 C22,78 12,74 10,66 Z" fill="url(#sharkBlueRef)" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                                        <path d="M18,62 C34,50 62,50 88,58 C62,54 36,54 18,62 Z" fill="#7dd3fc" opacity="0.65"/>
+                                        <path d="M18,78 C28,76 44,76 54,82 C46,94 28,94 18,78 Z" fill="#7f1d1d" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+                                        <path d="M21,78 L24,83 L27,77 L30,83 L33,77 L36,83 L39,78 L42,83 L45,79 L48,84 L51,81" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                                        <path d="M23,85 L26,81 L29,87 L32,82 L35,88 L38,83 L41,88 L44,83 L47,87" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                                        <path d="M64,66 Q62,74 64,82" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M69,67 Q67,74 69,81" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M74,68 Q72,74 74,80" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                                        <path d="M74,88 C84,112 102,134 118,142 C122,143 122,134 110,116 C100,102 92,92 84,86 Z" fill="url(#sharkBlueRef)" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                                        <path d="M80,90 C90,110 104,126 114,136 C106,122 96,106 86,90 Z" fill="#38bdf8" opacity="0.5"/>
+                                        <ellipse cx="42" cy="63" rx="6.5" ry="7.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                                        <circle cx="41" cy="63" r="4" fill="#0f172a"/>
+                                        <circle cx="39.5" cy="61" r="1.6" fill="#ffffff"/>
+                                        <path d="M34,56 L49,60" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                                    </g>
+                                </defs>
+                                <use href="#cartoonSharkRef" x="2" y="8"/>
+                                <use href="#cartoonSharkRef" x="172" y="8"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="en-text text-xs font-extrabold text-teal-900">sharks</div>
+                            <div class="text-[11px] font-bold text-slate-500">أسماك القرش • مخيفة</div>
+                        </div>
+                    </button>
+                    <button type="button" onclick="speakSlowSentence('Seals are cute.', 'Seals, are cute.', this)" class="audio-btn bg-white hover:bg-teal-50 border border-teal-200 rounded-xl p-2.5 text-center shadow-xs flex flex-col items-center justify-between">
+                        <!-- رسمة الفقمات الكرتونية المكبّرة المطابقة للصورة المرفقة -->
+                        <div class="w-full h-20 sm:h-24 mx-auto mb-1.5 flex items-center justify-center">
+                            <svg viewBox="10 5 240 245" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="sealBodyRef" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#7fa8b8"/>
+                                        <stop offset="55%" stop-color="#5d899b"/>
+                                        <stop offset="100%" stop-color="#3c6373"/>
+                                    </linearGradient>
+                                    <linearGradient id="sealBellyRef" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#f1f5f9"/>
+                                        <stop offset="100%" stop-color="#cbd5e1"/>
+                                    </linearGradient>
+                                    <radialGradient id="bubbleGradRef" cx="35%" cy="35%" r="65%">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="40%" stop-color="#7dd3fc"/>
+                                        <stop offset="100%" stop-color="#0284c7"/>
+                                    </radialGradient>
+                                </defs>
+                                <circle cx="116" cy="14" r="3" fill="url(#bubbleGradRef)" stroke="#0369a1" stroke-width="0.6"/>
+                                <circle cx="110" cy="22" r="3.5" fill="url(#bubbleGradRef)" stroke="#0369a1" stroke-width="0.6"/>
+                                <circle cx="122" cy="22" r="5" fill="url(#bubbleGradRef)" stroke="#0369a1" stroke-width="0.6"/>
+                                <circle cx="124" cy="40" r="2.8" fill="url(#bubbleGradRef)" stroke="#0369a1" stroke-width="0.6"/>
+                                <circle cx="118" cy="78" r="3" fill="url(#bubbleGradRef)" stroke="#0369a1" stroke-width="0.6"/>
+                                <circle cx="110" cy="90" r="4" fill="url(#bubbleGradRef)" stroke="#0369a1" stroke-width="0.6"/>
+                                <circle cx="124" cy="102" r="5.5" fill="url(#bubbleGradRef)" stroke="#0369a1" stroke-width="0.6"/>
+                                <circle cx="126" cy="126" r="2.5" fill="url(#bubbleGradRef)" stroke="#0369a1" stroke-width="0.6"/>
+                                <circle cx="176" cy="148" r="2.5" fill="url(#bubbleGradRef)" stroke="#0369a1" stroke-width="0.6"/>
+                                <circle cx="185" cy="158" r="3.5" fill="url(#bubbleGradRef)" stroke="#0369a1" stroke-width="0.6"/>
+                                <circle cx="112" cy="198" r="2.5" fill="url(#bubbleGradRef)" stroke="#0369a1" stroke-width="0.6"/>
+                                <circle cx="126" cy="196" r="2.5" fill="url(#bubbleGradRef)" stroke="#0369a1" stroke-width="0.6"/>
+                                <circle cx="118" cy="208" r="5" fill="url(#bubbleGradRef)" stroke="#0369a1" stroke-width="0.6"/>
+                                <g>
+                                    <path d="M84,118 C82,102 82,88 86,84 C94,86 102,98 104,116 Z" fill="#477080" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M40,68 C32,104 40,148 64,174 C88,194 122,196 146,184 L144,172 C118,176 86,166 66,142 C48,118 42,92 40,68 Z" fill="url(#sealBellyRef)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M74,10 C64,18 54,44 46,68 C36,96 42,134 62,158 C82,182 118,184 144,174 C148,184 156,192 166,188 C176,184 180,174 176,168 C174,162 164,154 152,148 C138,142 122,144 108,150 C86,144 68,124 62,98 C58,82 62,68 72,62 C88,58 106,52 114,42 C106,38 94,38 82,42 C82,28 80,16 74,10 Z" fill="url(#sealBodyRef)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                                    <path d="M68,26 L62,48 M74,22 L72,46 M96,44 L80,52" stroke="#1e293b" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+                                    <circle cx="52" cy="86" r="3.5" fill="#335563" opacity="0.75"/>
+                                    <circle cx="58" cy="104" r="4.5" fill="#335563" opacity="0.75"/>
+                                    <circle cx="50" cy="116" r="2.8" fill="#335563" opacity="0.75"/>
+                                    <circle cx="68" cy="126" r="5" fill="#335563" opacity="0.75"/>
+                                    <circle cx="60" cy="138" r="3.2" fill="#335563" opacity="0.75"/>
+                                    <circle cx="82" cy="144" r="4.2" fill="#335563" opacity="0.75"/>
+                                    <circle cx="96" cy="154" r="3" fill="#335563" opacity="0.75"/>
+                                    <circle cx="114" cy="152" r="4" fill="#335563" opacity="0.75"/>
+                                    <path d="M62,144 C44,144 26,134 14,122 C12,126 16,134 22,138 C16,140 16,146 24,148 C18,152 20,156 28,156 C42,158 56,156 68,152 Z" fill="url(#sealBodyRef)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M24,138 L44,146 M26,147 L46,150" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+                                    <path d="M142,172 C140,184 146,192 156,190 C162,188 164,180 162,174 Z" fill="#7f1d1d" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M144,182 Q151,178 156,184 Q152,190 145,188 Z" fill="#fb7185"/>
+                                    <ellipse cx="168" cy="166" rx="5.5" ry="3.8" transform="rotate(-15 168 166)" fill="#fb7185" stroke="#1e293b" stroke-width="1.6"/>
+                                    <ellipse cx="166.5" cy="164.8" rx="2" ry="1" fill="#ffffff" opacity="0.7"/>
+                                    <path d="M174,168 Q184,166 190,168 M173,171 Q182,172 188,175 M162,172 Q160,180 158,186 M166,172 Q165,180 164,186" fill="none" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/>
+                                    <ellipse cx="144" cy="154" rx="5.5" ry="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+                                    <ellipse cx="145.5" cy="154.5" rx="3.5" ry="4.8" fill="#0284c7"/>
+                                    <ellipse cx="145.5" cy="154.5" rx="2" ry="3" fill="#0f172a"/>
+                                    <circle cx="144.2" cy="152" r="1.4" fill="#ffffff"/>
+                                    <ellipse cx="161" cy="154" rx="5.5" ry="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+                                    <ellipse cx="162.5" cy="154.5" rx="3.5" ry="4.8" fill="#0284c7"/>
+                                    <ellipse cx="162.5" cy="154.5" rx="2" ry="3" fill="#0f172a"/>
+                                    <circle cx="161.2" cy="152" r="1.4" fill="#ffffff"/>
+                                </g>
+                                <g>
+                                    <path d="M184,84 C166,86 154,98 150,114 C158,114 168,108 182,102 Z" fill="#477080" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M164,46 C182,54 192,76 194,106 C196,138 194,174 188,200 L204,200 C216,170 220,132 214,96 C208,64 190,42 164,46 Z" fill="url(#sealBellyRef)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M132,48 C128,42 132,34 140,32 C146,20 162,12 180,16 C204,22 224,52 232,88 C240,126 234,170 218,206 C224,220 220,234 206,242 C202,244 198,238 200,232 C194,238 188,236 190,228 C184,232 180,226 184,218 C172,222 158,222 150,214 C154,204 168,196 188,196 C204,168 208,132 204,98 C200,68 184,48 164,46 C156,54 146,58 136,54 C132,52 130,50 132,48 Z" fill="url(#sealBodyRef)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                                    <path d="M198,214 L190,228 M204,216 L200,232 M186,206 L166,212" stroke="#1e293b" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+                                    <circle cx="182" cy="24" r="3.2" fill="#335563" opacity="0.75"/>
+                                    <circle cx="196" cy="34" r="4.5" fill="#335563" opacity="0.75"/>
+                                    <circle cx="186" cy="40" r="2.8" fill="#335563" opacity="0.75"/>
+                                    <circle cx="212" cy="54" r="4.8" fill="#335563" opacity="0.75"/>
+                                    <circle cx="222" cy="76" r="3.8" fill="#335563" opacity="0.75"/>
+                                    <circle cx="216" cy="96" r="4.2" fill="#335563" opacity="0.75"/>
+                                    <circle cx="226" cy="118" r="3.5" fill="#335563" opacity="0.75"/>
+                                    <circle cx="220" cy="144" r="4.5" fill="#335563" opacity="0.75"/>
+                                    <circle cx="216" cy="172" r="3.5" fill="#335563" opacity="0.75"/>
+                                    <path d="M204,96 C194,108 190,124 190,140 C194,142 198,138 200,132 C202,138 206,138 208,130 C210,136 214,134 214,126 C216,112 214,100 208,92 Z" fill="url(#sealBodyRef)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M200,132 L202,114 M208,130 L208,112" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+                                    <path d="M162,46 C166,58 164,68 156,70 C150,70 146,62 146,56 Z" fill="#7f1d1d" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M161,58 Q155,56 153,64 Q157,69 162,65 Z" fill="#fb7185"/>
+                                    <ellipse cx="134" cy="48" rx="5.5" ry="3.8" transform="rotate(-15 134 48)" fill="#fb7185" stroke="#1e293b" stroke-width="1.6"/>
+                                    <ellipse cx="133" cy="46.8" rx="2" ry="1" fill="#ffffff" opacity="0.7"/>
+                                    <path d="M128,50 Q120,52 116,54 M130,53 Q124,58 122,62 M140,52 Q144,58 146,64 M144,50 Q148,56 152,60" fill="none" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/>
+                                    <ellipse cx="138" cy="36" rx="5" ry="6.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+                                    <ellipse cx="136.5" cy="36.5" rx="3.2" ry="4.5" fill="#0284c7"/>
+                                    <ellipse cx="136.5" cy="36.5" rx="1.8" ry="2.8" fill="#0f172a"/>
+                                    <circle cx="135.5" cy="34.2" r="1.3" fill="#ffffff"/>
+                                    <ellipse cx="154" cy="34" rx="5.5" ry="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+                                    <ellipse cx="152.5" cy="34.5" rx="3.5" ry="4.8" fill="#0284c7"/>
+                                    <ellipse cx="152.5" cy="34.5" rx="2" ry="3" fill="#0f172a"/>
+                                    <circle cx="151.2" cy="32" r="1.4" fill="#ffffff"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="en-text text-xs font-extrabold text-teal-900">seals</div>
+                            <div class="text-[11px] font-bold text-slate-500">فقمات • لطيفة</div>
+                        </div>
+                    </button>
+                    <button type="button" onclick="speakSlowSentence('Dolphins are fast.', 'Dolphins, are fast.', this)" class="audio-btn bg-white hover:bg-teal-50 border border-teal-200 rounded-xl p-2.5 text-center shadow-xs flex flex-col items-center justify-between">
+                        <!-- رسمة الدلافين الكرتونية المكبّرة المطابقة للصورة المرفقة -->
+                        <div class="w-full h-20 sm:h-24 mx-auto mb-1.5 flex items-center justify-center">
+                            <svg viewBox="20 12 222 224" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                                <defs>
+                                    <linearGradient id="dolphinBodyRef" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#6096ba"/>
+                                        <stop offset="60%" stop-color="#487c9e"/>
+                                        <stop offset="100%" stop-color="#2b5876"/>
+                                    </linearGradient>
+                                    <linearGradient id="dolphinBellyRef" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#e0f2fe"/>
+                                        <stop offset="100%" stop-color="#bae6fd"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="48" cy="36" r="4.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                <circle cx="38" cy="48" r="6" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                <circle cx="52" cy="62" r="3.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                <circle cx="195" cy="28" r="4" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                <circle cx="208" cy="40" r="5.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                <circle cx="215" cy="54" r="3.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                <circle cx="42" cy="182" r="3.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                <circle cx="56" cy="196" r="5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                <circle cx="68" cy="212" r="6.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                <circle cx="206" cy="190" r="4" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                <circle cx="218" cy="204" r="5.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                                <g>
+                                    <path d="M108,84 L106,104 C112,106 118,98 120,86 Z" fill="#2b5876" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M56,98 C72,104 92,96 114,84 C138,72 162,76 184,96 L188,88 C164,66 138,62 112,74 C90,84 72,92 56,98 Z" fill="url(#dolphinBellyRef)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M56,98 C48,98 44,92 52,86 C58,82 62,76 64,68 C68,48 92,38 116,38 C120,24 130,14 142,14 C138,24 138,34 140,42 C168,48 188,68 198,92 C212,86 226,86 234,94 C224,98 214,102 204,102 C212,110 216,120 212,128 C202,120 194,110 188,98 C168,78 144,72 122,82 C102,92 84,102 64,100 Z" fill="url(#dolphinBodyRef)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                                    <path d="M54,93 Q70,95 84,88" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M124,78 C126,94 136,106 148,108 C150,100 144,86 134,76 Z" fill="url(#dolphinBodyRef)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                    <circle cx="88" cy="72" r="5.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+                                    <circle cx="87" cy="72" r="3.4" fill="#991b1b"/>
+                                    <circle cx="86.5" cy="72" r="1.8" fill="#0f172a"/>
+                                    <circle cx="85.5" cy="70.5" r="1.3" fill="#ffffff"/>
+                                </g>
+                                <g>
+                                    <path d="M148,196 L154,218 C162,216 164,204 160,192 Z" fill="#2b5876" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M212,146 C198,162 182,184 156,196 C128,208 98,204 76,184 L82,176 C104,194 130,196 156,184 C180,174 196,154 212,146 Z" fill="url(#dolphinBellyRef)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M214,142 C222,140 222,132 212,130 C204,128 198,124 192,120 C180,112 162,118 146,134 C136,124 122,120 112,124 C120,132 124,140 124,148 C104,162 86,166 68,156 C64,144 54,134 44,134 C44,146 48,156 56,164 C48,170 44,180 48,188 C58,184 66,176 72,168 C88,196 122,206 154,194 C180,184 198,164 214,142 Z" fill="url(#dolphinBodyRef)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                                    <path d="M214,137 Q198,142 184,148" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M134,174 C132,192 138,208 148,214 C154,206 152,190 144,174 Z" fill="url(#dolphinBodyRef)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                                    <circle cx="176" cy="134" r="5.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+                                    <circle cx="177" cy="134" r="3.4" fill="#991b1b"/>
+                                    <circle cx="177.5" cy="134" r="1.8" fill="#0f172a"/>
+                                    <circle cx="176.2" cy="132.5" r="1.3" fill="#ffffff"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="en-text text-xs font-extrabold text-teal-900">dolphins</div>
+                            <div class="text-[11px] font-bold text-slate-500">دلافين • سريعة</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- مشهد حوض الأسماك التفاعلي (Aquarium Scene) مع الفقاعات الثلاث -->
+            <div class="p-4 sm:p-6 bg-gradient-to-b from-white to-slate-50/70 space-y-6">
+                <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-sky-200">
+                    <!-- رسم حوض الأسماك التفاعلي بالـ SVG -->
+                    <svg viewBox="0 0 900 420" preserveAspectRatio="xMidYMid slice" class="w-full h-[340px] sm:h-[390px] md:h-[420px] block">
+                        <defs>
+                            <linearGradient id="aqWater" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0ea5e9"/>
+                                <stop offset="40%" stop-color="#0284c7"/>
+                                <stop offset="80%" stop-color="#0369a1"/>
+                                <stop offset="100%" stop-color="#082f49"/>
+                            </linearGradient>
+                            <linearGradient id="lightRay" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.32"/>
+                                <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
+                            </linearGradient>
+                            <linearGradient id="whaleSharkTop" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#1e3a8a"/>
+                                <stop offset="55%" stop-color="#0f2952"/>
+                                <stop offset="100%" stop-color="#1e40af"/>
+                            </linearGradient>
+                            <linearGradient id="whaleSharkBelly" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#cbd5e1"/>
+                                <stop offset="100%" stop-color="#94a3b8"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- مياه الحوض وأشعة الضوء -->
+                        <rect width="900" height="420" fill="url(#aqWater)"/>
+                        <polygon points="90,0 240,0 380,420 150,420" fill="url(#lightRay)"/>
+                        <polygon points="410,0 590,0 710,420 480,420" fill="url(#lightRay)"/>
+                        <polygon points="690,0 820,0 900,320 740,420" fill="url(#lightRay)"/>
+
+                        <!-- فقاعات ماء متحركة -->
+                        <g fill="#e0f2fe" opacity="0.45" class="animate-bubble">
+                            <circle cx="120" cy="180" r="5"/>
+                            <circle cx="136" cy="160" r="3"/>
+                            <circle cx="480" cy="120" r="6"/>
+                            <circle cx="760" cy="150" r="5"/>
+                            <circle cx="780" cy="125" r="3.5"/>
+                            <circle cx="310" cy="95" r="4"/>
+                        </g>
+
+                        <!-- قرش الحوت العلوي الخلفي -->
+                        <g class="animate-swim-rev" opacity="0.72">
+                            <path d="M55,98 C125,52 245,42 335,58 C382,66 408,92 375,114 C328,136 225,134 140,122 C96,116 70,110 55,98 Z" fill="#38bdf8"/>
+                            <path d="M90,104 C165,88 265,86 355,104 C315,126 205,126 90,104 Z" fill="#e0f2fe" opacity="0.75"/>
+                            <path d="M210,108 L260,152 C244,158 214,140 186,116 Z" fill="#7dd3fc"/>
+                            <path d="M88,88 L42,46 C50,68 58,86 68,100 L44,126 C64,116 78,108 92,102 Z" fill="#0284c7"/>
+                        </g>
+
+                        <!-- سرب أسماك صغيرة تسبح في الحوض -->
+                        <g fill="#bae6fd" opacity="0.65" class="animate-swim-rev">
+                            <path d="M620,76 Q642,66 664,76 Q642,86 620,76 L608,68 L608,84 Z"/>
+                            <path d="M700,110 Q726,98 752,110 Q726,122 700,110 L686,101 L686,119 Z"/>
+                            <path d="M775,58 Q795,48 815,58 Q795,68 775,58 L764,51 L764,65 Z"/>
+                            <path d="M545,148 Q565,140 585,148 Q565,156 545,148 L535,142 L535,154 Z"/>
+                            <path d="M675,186 Q698,176 720,186 Q698,196 675,186 L663,179 L663,193 Z"/>
+                            <path d="M805,142 Q824,134 844,142 Q824,150 805,142 L795,136 L795,148 Z"/>
+                        </g>
+
+                        <!-- قرش الحوت الكبير الرئيسي في المنتصف (مطابق لصورة الكتاب) -->
+                        <g class="animate-swim">
+                            <!-- الزعنفة الظهرية والذيل -->
+                            <path d="M350,186 C366,144 394,124 416,128 C414,152 418,172 428,188 Z" fill="url(#whaleSharkTop)"/>
+                            <path d="M138,202 L58,108 C72,148 92,184 114,208 L78,266 C104,250 124,232 144,218 Z" fill="#0f2952"/>
+                            <!-- جسم قرش الحوت -->
+                            <path d="M132,202 C225,182 355,168 485,188 C565,200 628,224 655,244 C664,250 658,262 638,266 C560,276 445,264 335,244 C248,228 182,222 132,216 Z" fill="url(#whaleSharkTop)"/>
+                            <!-- البطن الفاتح -->
+                            <path d="M355,244 C455,260 562,268 642,262 C618,274 532,280 438,266 C392,259 366,252 355,244 Z" fill="url(#whaleSharkBelly)"/>
+                            <!-- الزعنفة الصدرية الطويلة -->
+                            <path d="M430,236 L346,296 C364,302 418,284 472,250 Z" fill="#0f2952"/>
+                            <!-- النقاط والخطوط البيضاء المميزة لقرش الحوت -->
+                            <g fill="#e0f2fe" opacity="0.72">
+                                <circle cx="255" cy="202" r="3"/><circle cx="275" cy="198" r="3.2"/><circle cx="295" cy="196" r="3.4"/>
+                                <circle cx="318" cy="194" r="3.5"/><circle cx="342" cy="194" r="3.5"/><circle cx="368" cy="195" r="3.6"/>
+                                <circle cx="395" cy="196" r="3.6"/><circle cx="422" cy="199" r="3.6"/><circle cx="450" cy="204" r="3.5"/>
+                                <circle cx="478" cy="210" r="3.4"/><circle cx="505" cy="216" r="3.2"/><circle cx="532" cy="224" r="3"/>
+                                <circle cx="285" cy="214" r="2.8"/><circle cx="312" cy="214" r="3"/><circle cx="340" cy="215" r="3"/>
+                                <circle cx="368" cy="216" r="3.2"/><circle cx="396" cy="218" r="3.2"/><circle cx="425" cy="222" r="3.2"/>
+                                <circle cx="454" cy="226" r="3"/><circle cx="485" cy="230" r="2.8"/><circle cx="516" cy="236" r="2.6"/>
+                                <circle cx="378" cy="164" r="2.5"/><circle cx="394" cy="156" r="2.5"/><circle cx="398" cy="172" r="2.5"/>
+                            </g>
+                            <!-- العين -->
+                            <circle cx="608" cy="242" r="4" fill="#020617"/>
+                            <circle cx="609.5" cy="240.5" r="1.3" fill="#ffffff"/>
+                        </g>
+
+                        <!-- ظلال الزوار (أطفال وعائلات يلتقطون صوراً لحوض الأسماك) -->
+                        <g fill="#020617">
+                            <!-- زائر 1 (يسار يحمل كاميرا) -->
+                            <circle cx="115" cy="340" r="20"/>
+                            <path d="M84,420 L92,364 Q115,354 138,364 L146,420 Z"/>
+                            <path d="M92,366 L80,334 L94,324 L102,332 L94,344 L100,362 Z"/>
+                            <path d="M138,366 L148,334 L134,324 L126,332 L134,344 L128,362 Z"/>
+                            <rect x="104" y="318" width="22" height="12" rx="3" fill="#38bdf8"/>
+
+                            <!-- زائر 2 -->
+                            <circle cx="195" cy="352" r="18"/>
+                            <path d="M166,420 L174,372 Q195,364 216,372 L222,420 Z"/>
+
+                            <!-- زائر 3 (يرفع الهاتف للتصوير) -->
+                            <circle cx="318" cy="348" r="19"/>
+                            <path d="M286,420 L294,370 Q318,360 342,370 L350,420 Z"/>
+                            <path d="M298,370 L286,326 L300,318 L308,332 L306,368 Z"/>
+                            <path d="M338,370 L348,326 L334,318 L326,332 L328,368 Z"/>
+                            <rect x="307" y="312" width="20" height="12" rx="2.5" fill="#7dd3fc"/>
+
+                            <!-- زائر 4 و 5 (الوسط) -->
+                            <circle cx="448" cy="346" r="19"/>
+                            <path d="M416,420 L424,368 Q448,358 472,368 L480,420 Z"/>
+                            <circle cx="525" cy="354" r="18"/>
+                            <path d="M494,420 L504,374 Q525,366 546,374 L554,420 Z"/>
+
+                            <!-- زائر 6 (أب يرفع الكاميرا) -->
+                            <circle cx="672" cy="330" r="23"/>
+                            <path d="M634,420 L642,356 Q672,344 702,356 L712,420 Z"/>
+                            <path d="M644,358 L616,314 L630,304 L646,328 L652,352 Z"/>
+                            <rect x="612" y="294" width="16" height="22" rx="3" fill="#bae6fd"/>
+
+                            <!-- زائر 7 (يمين) -->
+                            <circle cx="776" cy="346" r="20"/>
+                            <path d="M742,420 L752,368 Q776,358 800,368 L808,420 Z"/>
+                        </g>
+                    </svg>
+
+                    <!-- الفقاعات الثلاث التفاعلية فوق الزوار (متجاوبة وواضحة) -->
+                    <div dir="ltr" class="absolute inset-x-0 bottom-[22%] sm:bottom-[24%] px-2.5 sm:px-6 z-10">
+                        <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-4xl mx-auto">
+                            <!-- فقاعة 1 -->
+                            <button type="button" id="bubble-1" onclick="speakBuiltSentence(1)" class="speech-bubble bg-white/95 hover:bg-amber-50 border-2 border-sky-900/20 rounded-xl sm:rounded-2xl px-2 py-2 sm:px-4 sm:py-3 shadow-lg text-left transition-all cursor-pointer group">
+                                <div class="flex items-center justify-between gap-1 sm:gap-2 mb-1">
+                                    <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-sky-600 text-white text-[10px] sm:text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+                                    <i class="fa-solid fa-volume-high text-sky-500 group-hover:text-sky-700 text-[10px] sm:text-xs"></i>
+                                </div>
+                                <p id="bubble-text-1" class="sentence-text en-text text-[11px] sm:text-sm md:text-base font-extrabold text-slate-800 leading-tight sm:leading-snug">
+                                    I think a seahorse is cute.
+                                </p>
+                            </button>
+
+                            <!-- فقاعة 2 -->
+                            <button type="button" id="bubble-2" onclick="speakBuiltSentence(2)" class="speech-bubble bg-white/95 hover:bg-amber-50 border-2 border-sky-900/20 rounded-xl sm:rounded-2xl px-2 py-2 sm:px-4 sm:py-3 shadow-lg text-left transition-all cursor-pointer group">
+                                <div class="flex items-center justify-between gap-1 sm:gap-2 mb-1">
+                                    <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-teal-600 text-white text-[10px] sm:text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+                                    <i class="fa-solid fa-volume-high text-teal-500 group-hover:text-teal-700 text-[10px] sm:text-xs"></i>
+                                </div>
+                                <p id="bubble-text-2" class="sentence-text en-text text-[11px] sm:text-sm md:text-base font-extrabold text-slate-800 leading-tight sm:leading-snug">
+                                    I think dolphins are fast.
+                                </p>
+                            </button>
+
+                            <!-- فقاعة 3 -->
+                            <button type="button" id="bubble-3" onclick="speakBuiltSentence(3)" class="speech-bubble bg-white/95 hover:bg-amber-50 border-2 border-sky-900/20 rounded-xl sm:rounded-2xl px-2 py-2 sm:px-4 sm:py-3 shadow-lg text-left transition-all cursor-pointer group">
+                                <div class="flex items-center justify-between gap-1 sm:gap-2 mb-1">
+                                    <span class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-indigo-600 text-white text-[10px] sm:text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+                                    <i class="fa-solid fa-volume-high text-indigo-500 group-hover:text-indigo-700 text-[10px] sm:text-xs"></i>
+                                </div>
+                                <p id="bubble-text-3" class="sentence-text en-text text-[11px] sm:text-sm md:text-base font-extrabold text-slate-800 leading-tight sm:leading-snug">
+                                    I don't think whales are fast.
+                                </p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- منشئ الجمل الثلاث التفاعلي (كوّن رأيك واستمع إليه) -->
+                <div class="bg-gradient-to-br from-indigo-50/70 via-white to-sky-50/70 rounded-3xl border-2 border-indigo-100 p-4 sm:p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </span>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-extrabold text-indigo-950">كوّن جملك الثلاث عن الحيوانات البحرية:</h3>
+                                <p class="text-xs text-slate-500 font-semibold">اختر الرأي والحيوان والصفة لتتحدث الفقاعات في حوض الأسماك تلقائياً!</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="randomizeMySentences()" class="audio-btn bg-white hover:bg-amber-50 text-amber-800 border border-amber-300 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-xs flex items-center gap-1.5">
+                                <i class="fa-solid fa-shuffle text-amber-500"></i>
+                                <span>جمل جديدة عشوائية</span>
+                            </button>
+                            <button type="button" onclick="playAllBuiltSentences()" class="audio-btn bg-gradient-to-r from-indigo-600 to-teal-600 hover:from-indigo-700 hover:to-teal-700 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-md flex items-center gap-1.5">
+                                <i class="fa-solid fa-headphones"></i>
+                                <span>استمع لجُملِي الثلاث</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- بطاقات بناء الجمل الثلاث -->
+                    <div id="builder-rows" class="space-y-3.5">
+                        <!-- يتم توليدها برمجياً لسهولة التحديث الدقيق -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- القسم الثاني: تحدي الاستماع وتكوين الرأي (Listen & Choose) -->
+        <!-- ========================================== -->
+        <section class="bg-white rounded-3xl shadow-lg border border-amber-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-white">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-white text-amber-600 font-extrabold flex items-center justify-center text-lg shadow shrink-0">
+                        <i class="fa-solid fa-star"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold">تحدي الاستماع السريع <span class="en-text">(Listen &amp; Choose)</span></h2>
+                        <p class="text-xs text-amber-100 font-semibold">استمع لجملة الرأي واختر البطاقة المطابقة لما سمعته</p>
+                    </div>
+                </div>
+                <div class="bg-white/25 backdrop-blur-sm border border-white/40 text-white font-extrabold px-4 py-1.5 rounded-full text-sm">
+                    النقاط: <span id="quiz-score" class="text-yellow-200 en-text text-base">0</span>
+                </div>
+            </div>
+
+            <div class="p-6 text-center space-y-5 bg-gradient-to-b from-amber-50/40 to-white">
+                <button type="button" onclick="playQuizPrompt()" class="audio-btn bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold px-7 py-3 rounded-2xl shadow-md inline-flex items-center gap-2.5 text-base sm:text-lg">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span>اضغط لسماع الجملة</span>
+                </button>
+                <p id="quiz-hint" class="text-sm font-bold text-slate-500 en-text">Click the button above to listen carefully!</p>
+
+                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-3xl mx-auto">
+                    <!-- يتم توليد خيارات الاختبار عبر JavaScript -->
+                </div>
+
+                <div id="quiz-feedback" class="hidden font-bold text-sm sm:text-base py-2.5 px-5 rounded-2xl max-w-md mx-auto"></div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- القسم الثالث: بطاقة الأهداف (I Can ... • GOAL 09 & GOAL 10) -->
+        <!-- ========================================== -->
+        <section class="pt-3">
+            <div dir="ltr" class="relative bg-[#ecf7e1] border-[3px] border-[#84cc16] rounded-3xl px-4 sm:px-7 pt-9 pb-6 shadow-md space-y-4">
+                <!-- شارة العنوان العلوية مع النجمة المتعددة الألوان كما في الكتاب -->
+                <div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-white border-2 border-[#84cc16] px-5 py-1.5 rounded-2xl shadow-md flex items-center gap-2.5 whitespace-nowrap">
+                    <svg viewBox="0 0 40 40" class="w-7 h-7 shrink-0">
+                        <polygon points="20,2 24,13 36,11 27,20 34,31 22,26 15,37 14,24 3,22 13,15" fill="#65a30d" opacity="0.8"/>
+                        <polygon points="20,4 25,14 37,15 28,23 31,35 20,28 9,35 12,23 3,15 15,14" fill="#0284c7" opacity="0.7" transform="rotate(18 20 20)"/>
+                        <polygon points="20,4 25,14 36,14 27,21 30,33 20,26 10,33 13,21 4,14 15,14" fill="#fde047"/>
+                    </svg>
+                    <span class="en-text text-xl sm:text-2xl font-extrabold text-indigo-900 tracking-wide">I Can ...</span>
+                    <span dir="rtl" class="text-xs font-bold text-lime-800 bg-lime-100 px-2.5 py-0.5 rounded-full">أهداف الدرس (أستطيع أن)</span>
+                </div>
+
+                <!-- زر الاستماع للأهداف -->
+                <div class="flex justify-end">
+                    <button type="button" dir="rtl" onclick="speakSequence(goalSentences)" class="audio-btn bg-lime-600 hover:bg-lime-700 text-white px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span>استمع للأهداف</span>
+                    </button>
+                </div>
+
+                <!-- الهدف 09 -->
+                <div id="goal-box-09" data-speak="I can ask and answer four questions about sea animals." class="sentence-box bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-lime-200 flex items-center justify-between gap-3 transition-all shadow-xs">
+                    <div class="flex items-start sm:items-center gap-3 flex-1">
+                        <button type="button" onclick="speakText('I can ask and answer four questions about sea animals.', null, false, 'goal-box-09')" class="audio-btn w-9 h-9 rounded-full bg-lime-100 hover:bg-lime-200 text-lime-700 border border-lime-300 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0" title="استمع للهدف">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                        <div class="flex-1 space-y-1">
+                            <p class="sentence-text en-text text-base sm:text-lg font-bold text-slate-800 clickable-phrase" onclick="speakText('I can ask and answer four questions about sea animals.', null, false, 'goal-box-09')">
+                                • ask and answer four questions about sea animals.
+                            </p>
+                            <p dir="rtl" class="text-xs sm:text-sm font-bold text-indigo-900 text-right">
+                                • أسأل وأجيب عن أربعة أسئلة حول الحيوانات البحرية.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- مربع GOAL 09 التفاعلي -->
+                    <button type="button" id="goal-check-09" onclick="toggleGoalCheck('09')" class="audio-btn w-16 sm:w-20 rounded-xl overflow-hidden border-2 border-indigo-800 bg-white shadow-xs shrink-0 flex flex-col" title="اضغط عند إتقان الهدف">
+                        <div class="h-9 sm:h-10 flex items-center justify-center text-slate-300 text-xl transition-colors" id="goal-icon-09">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div class="bg-indigo-800 text-white en-text text-[10px] sm:text-[11px] font-extrabold py-0.5 text-center tracking-wider">
+                            GOAL 09
+                        </div>
+                    </button>
+                </div>
+
+                <!-- الهدف 10 -->
+                <div id="goal-box-10" data-speak="I can say what I think about two sea animals." class="sentence-box bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-lime-200 flex items-center justify-between gap-3 transition-all shadow-xs">
+                    <div class="flex items-start sm:items-center gap-3 flex-1">
+                        <button type="button" onclick="speakText('I can say what I think about two sea animals.', null, false, 'goal-box-10')" class="audio-btn w-9 h-9 rounded-full bg-lime-100 hover:bg-lime-200 text-lime-700 border border-lime-300 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0" title="استمع للهدف">
+                            <i class="fa-solid fa-volume-high text-xs"></i>
+                        </button>
+                        <div class="flex-1 space-y-1">
+                            <p class="sentence-text en-text text-base sm:text-lg font-bold text-slate-800 clickable-phrase" onclick="speakText('I can say what I think about two sea animals.', null, false, 'goal-box-10')">
+                                • say what I think about two sea animals.
+                            </p>
+                            <p dir="rtl" class="text-xs sm:text-sm font-bold text-indigo-900 text-right">
+                                • أقول رأيي حول حيوانين بحريين.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- مربع GOAL 10 التفاعلي -->
+                    <button type="button" id="goal-check-10" onclick="toggleGoalCheck('10')" class="audio-btn w-16 sm:w-20 rounded-xl overflow-hidden border-2 border-indigo-800 bg-white shadow-xs shrink-0 flex flex-col" title="اضغط عند إتقان الهدف">
+                        <div class="h-9 sm:h-10 flex items-center justify-center text-slate-300 text-xl transition-colors" id="goal-icon-10">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <div class="bg-indigo-800 text-white en-text text-[10px] sm:text-[11px] font-extrabold py-0.5 text-center tracking-wider">
+                            GOAL 10
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- شارة رقم الصفحة والوحدة: UNIT 2 • PAGE 11 -->
+        <!-- ========================================== -->
+        <div class="flex flex-col items-center justify-center gap-3 pt-2">
+            <div dir="ltr" onclick="speakText('Unit 2, Page 11. Now go to page 52.')" title="اضغط للاستماع لرقم الصفحة" class="clickable-phrase bg-[#fffbeb] border border-amber-200/80 rounded-3xl p-3 sm:px-6 shadow-md inline-flex items-center gap-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-lime-500 via-emerald-600 to-teal-800 text-white font-extrabold text-xl sm:text-2xl flex items-center justify-center shadow-md shrink-0 en-text">
+                    11
+                </div>
+                <div class="text-left">
+                    <div class="en-text text-lg sm:text-xl font-extrabold text-teal-900 tracking-wide flex items-center gap-1.5">
+                        <span>UNIT 2</span>
+                        <span class="text-teal-700">•</span>
+                        <span>PAGE <span class="text-emerald-600">11</span></span>
+                    </div>
+                    <p dir="rtl" class="text-xs sm:text-sm font-bold text-amber-800 mt-0.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-book-open text-emerald-500"></i>
+                        <span>صفحة ١١ • كتاب الطالب</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- تذييل تعليمي -->
+    <footer class="max-w-5xl mx-auto px-4 pt-8 pb-4 text-center">
+        <div class="bg-white/85 border border-slate-200/80 rounded-2xl py-3 px-6 inline-flex flex-wrap items-center justify-center gap-3 shadow-sm text-xs sm:text-sm text-slate-600">
+            <span class="en-text font-extrabold text-teal-700 tracking-wide">LANGUA LEARN</span>
+            <span class="text-slate-300">•</span>
+            <span class="font-bold text-slate-700">جميع الحقوق محفوظة للأستاذ: ماجد سعد السويهري</span>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- البرمجة التفاعلية ونفس نظام الصوت التعليمي الهادئ -->
+    <!-- ========================================== -->
+    <script>
+        // --- جمل الأمثلة وجمل الأهداف ---
+        const exampleSentences = [
+            "I think a seahorse is cute.",
+            "I think sharks are scary.",
+            "I don't think whales are fast."
+        ];
+
+        const goalSentences = [
+            "I can ask and answer four questions about sea animals.",
+            "I can say what I think about two sea animals."
+        ];
+
+        // --- بيانات منشئ الجمل الثلاث (My Opinion Builder) ---
+        const animalOptions = [
+            { id: 'seahorse', label: 'a seahorse', verb: 'is', isPlural: false, ar: 'حصان البحر', emoji: '🐴' },
+            { id: 'walrus', label: 'a walrus', verb: 'is', isPlural: false, ar: 'فظ البحر', emoji: '🦭' },
+            { id: 'whale', label: 'a whale', verb: 'is', isPlural: false, ar: 'الحوت', emoji: '🐋' },
+            { id: 'whales', label: 'whales', verb: 'are', isPlural: true, ar: 'الحيتان', emoji: '🐋' },
+            { id: 'sharks', label: 'sharks', verb: 'are', isPlural: true, ar: 'أسماك القرش', emoji: '🦈' },
+            { id: 'seals', label: 'seals', verb: 'are', isPlural: true, ar: 'الفقمات', emoji: '🦦' },
+            { id: 'dolphins', label: 'dolphins', verb: 'are', isPlural: true, ar: 'الدلافين', emoji: '🐬' }
+        ];
+
+        const adjOptions = [
+            { id: 'cute', label: 'cute', arSg: 'لطيف', arPl: 'لطيفة' },
+            { id: 'scary', label: 'scary', arSg: 'مخيف', arPl: 'مخيفة' },
+            { id: 'fast', label: 'fast', arSg: 'سريع', arPl: 'سريعة' },
+            { id: 'slow', label: 'slow', arSg: 'بطيء', arPl: 'بطيئة' },
+            { id: 'big', label: 'big', arSg: 'كبير', arPl: 'كبيرة' },
+            { id: 'fat', label: 'fat', arSg: 'سمين', arPl: 'سمينة' }
+        ];
+
+        // الحالة الابتدائية للجمل الثلاث
+        const builtSentences = [
+            { starter: 'I think', animalId: 'seahorse', adjId: 'cute' },
+            { starter: 'I think', animalId: 'dolphins', adjId: 'fast' },
+            { starter: "I don't think", animalId: 'whales', adjId: 'fast' }
+        ];
+
+        function composeEnglishSentence(entry) {
+            const animal = animalOptions.find(a => a.id === entry.animalId) || animalOptions[0];
+            const adj = adjOptions.find(a => a.id === entry.adjId) || adjOptions[0];
+            return `${entry.starter} ${animal.label} ${animal.verb} ${adj.label}.`;
+        }
+
+        function composeArabicSentence(entry) {
+            const animal = animalOptions.find(a => a.id === entry.animalId) || animalOptions[0];
+            const adj = adjOptions.find(a => a.id === entry.adjId) || adjOptions[0];
+            const startAr = entry.starter === 'I think' ? 'أعتقد أن' : 'لا أعتقد أن';
+            const adjAr = animal.isPlural ? adj.arPl : adj.arSg;
+            return `${startAr} ${animal.ar} ${adjAr}.`;
+        }
+
+        function renderSentenceBuilder() {
+            const container = document.getElementById('builder-rows');
+            if (!container) return;
+
+            const badgeColors = ['bg-sky-600', 'bg-teal-600', 'bg-indigo-600'];
+            const cardBorders = ['border-sky-200 bg-sky-50/40', 'border-teal-200 bg-teal-50/40', 'border-indigo-200 bg-indigo-50/40'];
+
+            container.innerHTML = builtSentences.map((entry, idx) => {
+                const num = idx + 1;
+                const enSentence = composeEnglishSentence(entry);
+                const arSentence = composeArabicSentence(entry);
+                const animal = animalOptions.find(a => a.id === entry.animalId) || animalOptions[0];
+
+                // تحديث الفقاعة المقابلة في حوض الأسماك
+                const bubbleTextEl = document.getElementById(`bubble-text-${num}`);
+                if (bubbleTextEl) bubbleTextEl.textContent = enSentence;
+
+                return `
+                    <div id="builder-card-${num}" dir="ltr" class="sentence-box rounded-2xl border-2 ${cardBorders[idx]} p-3.5 sm:p-4 transition-all space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2.5">
+                            <div class="flex flex-wrap items-center gap-2 flex-1">
+                                <span class="w-7 h-7 rounded-full ${badgeColors[idx]} text-white text-sm font-extrabold flex items-center justify-center shrink-0 shadow-xs">${num}</span>
+
+                                <!-- اختيار بداية الجملة -->
+                                <select onchange="updateBuilderPart(${idx}, 'starter', this.value)" class="en-text bg-white border-2 border-slate-200 focus:border-indigo-500 rounded-xl px-2.5 py-1.5 text-sm font-bold text-indigo-900 cursor-pointer outline-none">
+                                    <option value="I think" ${entry.starter === 'I think' ? 'selected' : ''}>I think</option>
+                                    <option value="I don't think" ${entry.starter === "I don't think" ? 'selected' : ''}>I don't think</option>
+                                </select>
+
+                                <!-- اختيار الحيوان البحري -->
+                                <select onchange="updateBuilderPart(${idx}, 'animalId', this.value)" class="en-text bg-white border-2 border-slate-200 focus:border-sky-500 rounded-xl px-2.5 py-1.5 text-sm font-bold text-sky-900 cursor-pointer outline-none">
+                                    ${animalOptions.map(a => `<option value="${a.id}" ${entry.animalId === a.id ? 'selected' : ''}>${a.emoji} ${a.label}</option>`).join('')}
+                                </select>
+
+                                <!-- الفعل المساعد تلقائياً (is / are) -->
+                                <span class="en-text bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-xl text-sm font-extrabold">${animal.verb}</span>
+
+                                <!-- اختيار الصفة -->
+                                <select onchange="updateBuilderPart(${idx}, 'adjId', this.value)" class="en-text bg-white border-2 border-slate-200 focus:border-pink-500 rounded-xl px-2.5 py-1.5 text-sm font-bold text-rose-700 cursor-pointer outline-none">
+                                    ${adjOptions.map(a => `<option value="${a.id}" ${entry.adjId === a.id ? 'selected' : ''}>${a.label}</option>`).join('')}
+                                </select>
+                            </div>
+
+                            <button type="button" dir="rtl" onclick="speakBuiltSentence(${num})" class="audio-btn ${badgeColors[idx]} hover:opacity-90 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow-sm flex items-center gap-1.5 shrink-0">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>استمع للجملة ${num}</span>
+                            </button>
+                        </div>
+
+                        <!-- معاينة الجملة النهائية مع الترجمة العربية المتوسطة -->
+                        <div class="bg-white/90 rounded-xl px-3.5 py-2 border border-slate-200/80 text-center space-y-0.5">
+                            <p class="sentence-text en-text text-base sm:text-lg font-extrabold text-slate-800 clickable-phrase" onclick="speakBuiltSentence(${num})">
+                                ${enSentence}
+                            </p>
+                            <p dir="rtl" class="text-xs sm:text-sm font-bold text-slate-600 text-center">
+                                ${arSentence}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateBuilderPart(idx, field, value) {
+            builtSentences[idx][field] = value;
+            renderSentenceBuilder();
+            const enSentence = composeEnglishSentence(builtSentences[idx]);
+            speakText(enSentence, null, false, `builder-card-${idx + 1}`);
+        }
+
+        function speakBuiltSentence(num) {
+            const idx = num - 1;
+            const enSentence = composeEnglishSentence(builtSentences[idx]);
+            // تظليل الفقاعة والبطاقة معاً
+            speakText(enSentence, null, false, `bubble-${num}`);
+        }
+
+        async function playAllBuiltSentences() {
+            stopAudio();
+            isSequencePlaying = true;
+            const mySession = speechSessionCounter;
+
+            try {
+                for (let i = 0; i < builtSentences.length; i++) {
+                    if (!isSequencePlaying || mySession !== speechSessionCounter) break;
+                    const text = composeEnglishSentence(builtSentences[i]);
+                    await speakText(text, null, true, `bubble-${i + 1}`);
+                    if (!isSequencePlaying || mySession !== speechSessionCounter) break;
+
+                    if (i < builtSentences.length - 1) {
+                        await new Promise(res => {
+                            const pauseTimer = setTimeout(res, 550);
+                            activeTimeouts.push(pauseTimer);
+                        });
+                    }
+                }
+            } finally {
+                if (mySession === speechSessionCounter) {
+                    isSequencePlaying = false;
+                    clearHighlights();
+                    hideLiveReadingToast();
+                    setSpeakingUI(false);
+                }
+            }
+        }
+
+        function randomizeMySentences() {
+            const presets = [
+                { starter: 'I think', animalId: 'seals', adjId: 'cute' },
+                { starter: 'I think', animalId: 'a_whale', adjId: 'big' },
+                { starter: "I don't think", animalId: 'seahorse', adjId: 'fast' },
+                { starter: 'I think', animalId: 'walrus', adjId: 'fat' },
+                { starter: "I don't think", animalId: 'sharks', adjId: 'cute' },
+                { starter: 'I think', animalId: 'dolphins', adjId: 'fast' },
+                { starter: 'I think', animalId: 'sharks', adjId: 'scary' },
+                { starter: "I don't think", animalId: 'walrus', adjId: 'fast' },
+                { starter: 'I think', animalId: 'seahorse', adjId: 'slow' }
+            ];
+            const cleanPresets = presets.map(p => ({
+                starter: p.starter,
+                animalId: p.animalId === 'a_whale' ? 'whale' : p.animalId,
+                adjId: p.adjId
+            }));
+            const shuffled = cleanPresets.sort(() => Math.random() - 0.5);
+            for (let i = 0; i < 3; i++) {
+                builtSentences[i] = { ...shuffled[i] };
+            }
+            renderSentenceBuilder();
+            showToast('تم إنشاء 3 جمل جديدة! اضغط على الفقاعات للاستماع.');
+        }
+
+        // --- تفاعل مربعات الأهداف (GOAL 09 / GOAL 10) ---
+        const goalCompleted = { '09': false, '10': false };
+
+        function toggleGoalCheck(goalNum) {
+            goalCompleted[goalNum] = !goalCompleted[goalNum];
+            const iconBox = document.getElementById(`goal-icon-${goalNum}`);
+            if (!iconBox) return;
+
+            if (goalCompleted[goalNum]) {
+                iconBox.className = 'h-9 sm:h-10 flex items-center justify-center bg-emerald-50 text-emerald-600 text-2xl transition-colors';
+                showToast(`رائع! أتقنت الهدف GOAL ${goalNum} بنجاح!`);
+                speakText(goalNum === '09'
+                    ? 'Great job! Goal 9 completed!'
+                    : 'Awesome! Goal 10 completed!');
+            } else {
+                iconBox.className = 'h-9 sm:h-10 flex items-center justify-center text-slate-300 text-xl transition-colors';
+            }
+        }
+
+        // --- تحدي الاستماع السريع (Listen & Choose) ---
+        const quizSeahorseSvg = `
+            <svg viewBox="30 6 165 252" preserveAspectRatio="xMidYMid meet" class="w-12 h-12 sm:w-14 sm:h-14">
+                <defs>
+                    <linearGradient id="seahorseBodyQuiz" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#facc15"/>
+                        <stop offset="40%" stop-color="#f59e0b"/>
+                        <stop offset="100%" stop-color="#ea580c"/>
+                    </linearGradient>
+                    <linearGradient id="seahorseBlueQuiz" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#38bdf8"/>
+                        <stop offset="55%" stop-color="#0284c7"/>
+                        <stop offset="100%" stop-color="#0369a1"/>
+                    </linearGradient>
+                </defs>
+                <path d="M90,44 L86,21 L102,32 L114,10 L126,30 L144,18 L143,39 L162,35 L153,54 L171,59 L157,76 L173,88 L157,103 L170,118 L154,132 L164,148 L146,159 L140,148 L135,55 Z" fill="url(#seahorseBlueQuiz)" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M132,148 L169,133 C182,150 180,180 160,195 L130,175 Z" fill="#38bdf8" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+                <line x1="133" y1="156" x2="170" y2="152" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                <line x1="133" y1="164" x2="169" y2="168" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                <line x1="132" y1="172" x2="160" y2="184" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                <path d="M97,118 C80,140 82,182 112,206 L126,196 C106,172 104,142 114,122 Z" fill="url(#seahorseBlueQuiz)" stroke="#0f172a" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M103,121 C90,144 92,178 115,200" fill="none" stroke="#bae6fd" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M112,203 C126,214 137,224 137,235 L146,224 C143,209 130,199 118,192 Z" fill="#0284c7"/>
+                <path d="M94,42 C123,29 154,48 156,83 C157,106 147,122 143,140 C139,160 150,188 156,211 C162,235 145,254 120,252 C97,250 91,227 104,217 C115,210 125,219 119,227 C115,232 108,230 110,225 C102,229 105,241 118,241 C135,241 143,225 135,209 C122,188 101,175 101,148 C101,132 108,124 97,118 C104,108 112,102 114,96 C102,98 91,92 82,92 C70,92 64,105 51,103 C41,101 39,86 49,83 C60,81 70,74 76,59 C80,49 87,45 94,42 Z" fill="url(#seahorseBodyQuiz)" stroke="#0f172a" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+                <path d="M90,134 Q108,136 125,135" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M87,150 Q108,152 128,150" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M90,166 Q110,168 130,165" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M97,182 Q115,183 133,180" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M108,197 Q122,197 137,193" fill="none" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M114,96 C126,94 134,86 135,75" fill="none" stroke="#0f172a" stroke-width="3.8" stroke-linecap="round"/>
+                <path d="M51,88 Q54,91 57,88" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+                <ellipse cx="74" cy="60" rx="8.5" ry="11.5" fill="#bae6fd" stroke="#0f172a" stroke-width="3.8"/>
+                <ellipse cx="72" cy="60" rx="4.8" ry="6.8" fill="#0f172a"/>
+                <circle cx="71" cy="57" r="2.2" fill="#ffffff"/>
+                <circle cx="99" cy="63" r="15" fill="#bae6fd" stroke="#0f172a" stroke-width="3.8"/>
+                <circle cx="98" cy="63" r="8.8" fill="#0f172a"/>
+                <circle cx="95" cy="59" r="3.4" fill="#ffffff"/>
+            </svg>
+        `;
+
+        const quizWalrusSvg = `
+            <svg viewBox="2 26 318 228" preserveAspectRatio="xMidYMid meet" class="w-14 h-12 sm:w-16 sm:h-14">
+                <defs>
+                    <linearGradient id="walrusBodyQuiz" x1="0.2" y1="0" x2="0.8" y2="1">
+                        <stop offset="0%" stop-color="#b56c4b"/>
+                        <stop offset="50%" stop-color="#965033"/>
+                        <stop offset="100%" stop-color="#763a22"/>
+                    </linearGradient>
+                    <linearGradient id="walrusMuzzleQuiz" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#dfa680"/>
+                        <stop offset="100%" stop-color="#be7f59"/>
+                    </linearGradient>
+                    <linearGradient id="walrusTuskQuiz" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#f8fafc"/>
+                        <stop offset="65%" stop-color="#e2e8f0"/>
+                        <stop offset="100%" stop-color="#cbd5e1"/>
+                    </linearGradient>
+                </defs>
+                <path d="M44,174 C24,180 10,188 5,198 C3,204 16,208 32,211 C46,214 58,212 66,204 Z" fill="#824127" stroke="#1c1410" stroke-width="3.6" stroke-linejoin="round"/>
+                <path d="M12,193 Q24,191 34,192 M8,200 Q22,198 34,199" fill="none" stroke="#1c1410" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M262,182 C276,174 290,162 300,152 C306,148 310,155 304,164 C312,160 318,164 314,173 C310,182 302,192 292,196 L268,196 Z" fill="#8c482d" stroke="#1c1410" stroke-width="3.6" stroke-linejoin="round"/>
+                <path d="M266,192 L308,218 C312,222 308,226 300,225 L312,238 C316,244 314,248 304,246 C284,242 264,226 248,204 Z" fill="#824127" stroke="#1c1410" stroke-width="3.6" stroke-linejoin="round"/>
+                <path d="M58,72 C62,42 82,32 100,34 C122,36 132,54 140,86 C144,100 154,112 166,120 C206,130 244,154 272,192 C274,198 264,205 246,210 C210,220 166,220 128,216 C92,212 60,210 44,196 C32,184 32,162 42,140 C50,122 56,104 58,72 Z" fill="url(#walrusBodyQuiz)" stroke="#1c1410" stroke-width="3.8" stroke-linejoin="round"/>
+                <path d="M138,90 C142,104 142,118 138,128" fill="none" stroke="#1c1410" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M166,120 C176,128 182,136 186,144" fill="none" stroke="#1c1410" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M196,134 C205,142 212,149 216,156" fill="none" stroke="#1c1410" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M84,154 C80,174 84,196 96,208 C110,220 132,226 150,224 C156,223 155,216 148,212 C154,210 154,204 144,200 C150,198 148,192 138,188 C128,182 120,172 114,158" fill="url(#walrusBodyQuiz)" stroke="#1c1410" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M124,198 Q136,203 148,212 M122,208 Q134,212 146,218" fill="none" stroke="#1c1410" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M68,108 C80,116 98,116 112,108" fill="none" stroke="#1c1410" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M70,92 C76,108 94,108 100,92 Z" fill="#3f0d0c" stroke="#1c1410" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M75,101 Q85,95 95,101 Q85,108 75,101 Z" fill="#ef5350" stroke="#1c1410" stroke-width="1.8"/>
+                <path d="M56,91 C54,112 56,132 62,145 C65,149 68,146 68,139 L70,95 Z" fill="url(#walrusTuskQuiz)" stroke="#1c1410" stroke-width="3.4" stroke-linejoin="round"/>
+                <path d="M98,96 L96,142 C96,148 100,150 104,144 C110,132 112,114 113,95 Z" fill="url(#walrusTuskQuiz)" stroke="#1c1410" stroke-width="3.4" stroke-linejoin="round"/>
+                <path d="M52,85 C50,70 68,66 84,72 C100,66 122,70 120,86 C120,99 98,101 84,92 C70,100 50,98 52,85 Z" fill="url(#walrusMuzzleQuiz)" stroke="#1c1410" stroke-width="3.4" stroke-linejoin="round"/>
+                <path d="M84,74 L84,92" fill="none" stroke="#1c1410" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M75,68 C75,62 94,62 94,68 C94,73 88,77 84,77 C80,77 75,73 75,68 Z" fill="#522312" stroke="#1c1410" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="82" cy="66.5" rx="3" ry="1.4" fill="#a87058" opacity="0.55"/>
+                <ellipse cx="71" cy="57" rx="6.2" ry="7.4" fill="#ffffff" stroke="#1c1410" stroke-width="2.6"/>
+                <circle cx="71.5" cy="57.8" r="4.2" fill="#0f172a"/>
+                <circle cx="70" cy="55.6" r="1.8" fill="#ffffff"/>
+                <ellipse cx="101" cy="58" rx="6.2" ry="7.4" fill="#ffffff" stroke="#1c1410" stroke-width="2.6"/>
+                <circle cx="100.5" cy="58.8" r="4.2" fill="#0f172a"/>
+                <circle cx="99" cy="56.6" r="1.8" fill="#ffffff"/>
+            </svg>
+        `;
+
+        // دالة لتوليد رسمة الحوت الكرتونية بمعرّفات فريدة لبطاقات تحدي الاستماع
+        function createQuizWhaleSvg(suffix) {
+            return `
+                <svg viewBox="5 15 250 225" preserveAspectRatio="xMidYMid meet" class="w-14 h-12 sm:w-16 sm:h-14">
+                    <defs>
+                        <linearGradient id="whaleBlueQuiz${suffix}" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#3b82f6"/>
+                            <stop offset="55%" stop-color="#2563eb"/>
+                            <stop offset="100%" stop-color="#1d4ed8"/>
+                        </linearGradient>
+                        <linearGradient id="whaleBellyQuiz${suffix}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#e0f2fe"/>
+                            <stop offset="65%" stop-color="#bae6fd"/>
+                            <stop offset="100%" stop-color="#7dd3fc"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M76,184 C74,205 84,225 96,227 C104,228 104,212 96,192 Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M26,154 C36,196 82,218 134,204 C174,193 198,162 204,124 L178,136 C152,162 118,166 96,154 C68,162 42,160 26,154 Z" fill="url(#whaleBellyQuiz${suffix})" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M44,160 Q58,184 82,196" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                    <path d="M62,160 Q78,186 105,198" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                    <path d="M80,158 Q98,184 126,194" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                    <path d="M98,156 Q116,178 145,186" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                    <path d="M116,156 Q135,172 162,176" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                    <path d="M136,152 Q154,164 176,164" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+                    <path d="M22,126 C24,84 58,64 98,74 C134,84 156,120 176,118 C192,116 198,98 192,82 C172,72 162,50 176,28 C174,48 184,64 202,68 C218,70 234,62 248,48 C246,74 230,90 208,92 C208,124 192,154 162,166 C136,176 112,170 96,154 C74,162 46,162 26,154 C14,148 12,134 22,126 Z" fill="url(#whaleBlueQuiz${suffix})" stroke="#0f172a" stroke-width="3.6" stroke-linejoin="round"/>
+                    <path d="M28,118 C32,86 62,72 94,79 C64,77 38,92 28,118 Z" fill="#60a5fa" opacity="0.7"/>
+                    <path d="M174,42 C172,58 182,70 198,74 C186,66 178,54 174,42 Z" fill="#1e40af" opacity="0.55"/>
+                    <path d="M206,74 C220,76 232,68 242,58 C234,74 220,84 206,84 Z" fill="#1e40af" opacity="0.45"/>
+                    <path d="M26,154 C54,162 82,160 100,145" fill="none" stroke="#0f172a" stroke-width="3.4" stroke-linecap="round"/>
+                    <path d="M93,144 Q101,142 104,149" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M104,164 C116,192 138,218 156,226 C164,228 164,214 150,192 C140,176 128,164 118,158 Z" fill="url(#whaleBlueQuiz${suffix})" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M112,166 C122,188 138,208 152,218 C142,202 130,184 120,166 Z" fill="#60a5fa" opacity="0.55"/>
+                    <ellipse cx="82" cy="118" rx="13" ry="16" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+                    <ellipse cx="84" cy="119" rx="8.5" ry="11" fill="#0284c7"/>
+                    <ellipse cx="84" cy="119" rx="5.5" ry="7.5" fill="#0f172a"/>
+                    <circle cx="81" cy="114" r="3.4" fill="#ffffff"/>
+                    <circle cx="87" cy="122" r="1.6" fill="#ffffff"/>
+                    <path d="M72,98 Q83,93 93,99" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M78,137 Q94,132 108,136" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+            `;
+        }
+
+        // دالة لتوليد رسمة أسماك القرش الكرتونية بمعرّفات فريدة لبطاقات تحدي الاستماع
+        function createQuizSharksSvg(suffix) {
+            return `
+                <svg viewBox="6 18 334 142" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                    <defs>
+                        <linearGradient id="sharkBlueQuiz${suffix}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0284c7"/>
+                            <stop offset="60%" stop-color="#0369a1"/>
+                            <stop offset="100%" stop-color="#1e3a8a"/>
+                        </linearGradient>
+                        <linearGradient id="sharkBellyQuiz${suffix}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#f8fafc"/>
+                            <stop offset="100%" stop-color="#cbd5e1"/>
+                        </linearGradient>
+                        <linearGradient id="splashWaterQuiz${suffix}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.55"/>
+                            <stop offset="100%" stop-color="#0284c7" stop-opacity="0.25"/>
+                        </linearGradient>
+                        <g id="cartoonSharkQuiz${suffix}">
+                            <path d="M25,115 Q10,85 35,60 Q45,35 75,42 Q95,20 115,48 Q145,45 140,78 Q155,105 130,128 Q105,148 75,138 Q40,145 25,115 Z" fill="url(#splashWaterQuiz${suffix})"/>
+                            <circle cx="22" cy="52" r="4" fill="#38bdf8" opacity="0.7"/>
+                            <circle cx="138" cy="44" r="3.5" fill="#38bdf8" opacity="0.7"/>
+                            <circle cx="148" cy="92" r="4.5" fill="#0ea5e9" opacity="0.6"/>
+                            <circle cx="30" cy="135" r="3.5" fill="#0ea5e9" opacity="0.6"/>
+                            <path d="M52,102 L38,136 C42,140 54,132 65,108 Z" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M68,54 C74,30 88,18 96,18 C94,32 94,46 98,58 Z" fill="url(#sharkBlueQuiz${suffix})" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                            <path d="M122,74 L130,66 L132,76 Z" fill="#0369a1" stroke="#0f172a" stroke-width="2"/>
+                            <path d="M104,104 L112,116 L118,102 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+                            <path d="M14,76 C22,106 58,116 96,104 C118,97 132,88 140,82 L134,76 C112,88 86,90 66,80 C48,88 26,86 14,76 Z" fill="url(#sharkBellyQuiz${suffix})" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                            <path d="M10,66 C22,48 56,46 96,58 C118,65 130,72 140,74 L162,44 C166,42 166,48 158,68 C154,78 154,86 158,96 C162,106 160,112 154,108 L138,84 C122,94 98,100 76,92 C60,86 50,78 36,78 C22,78 12,74 10,66 Z" fill="url(#sharkBlueQuiz${suffix})" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                            <path d="M18,62 C34,50 62,50 88,58 C62,54 36,54 18,62 Z" fill="#7dd3fc" opacity="0.65"/>
+                            <path d="M18,78 C28,76 44,76 54,82 C46,94 28,94 18,78 Z" fill="#7f1d1d" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round"/>
+                            <path d="M21,78 L24,83 L27,77 L30,83 L33,77 L36,83 L39,78 L42,83 L45,79 L48,84 L51,81" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                            <path d="M23,85 L26,81 L29,87 L32,82 L35,88 L38,83 L41,88 L44,83 L47,87" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>
+                            <path d="M64,66 Q62,74 64,82" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M69,67 Q67,74 69,81" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M74,68 Q72,74 74,80" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M74,88 C84,112 102,134 118,142 C122,143 122,134 110,116 C100,102 92,92 84,86 Z" fill="url(#sharkBlueQuiz${suffix})" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round"/>
+                            <path d="M80,90 C90,110 104,126 114,136 C106,122 96,106 86,90 Z" fill="#38bdf8" opacity="0.5"/>
+                            <ellipse cx="42" cy="63" rx="6.5" ry="7.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.2"/>
+                            <circle cx="41" cy="63" r="4" fill="#0f172a"/>
+                            <circle cx="39.5" cy="61" r="1.6" fill="#ffffff"/>
+                            <path d="M34,56 L49,60" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+                    </defs>
+                    <use href="#cartoonSharkQuiz${suffix}" x="2" y="8"/>
+                    <use href="#cartoonSharkQuiz${suffix}" x="172" y="8"/>
+                </svg>
+            `;
+        }
+
+        // رسمة الفقمات الكرتونية لبطاقة تحدي الاستماع السريع
+        const quizSealsSvg = `
+            <svg viewBox="10 5 240 245" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                <defs>
+                    <linearGradient id="sealBodyQuiz" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#7fa8b8"/>
+                        <stop offset="55%" stop-color="#5d899b"/>
+                        <stop offset="100%" stop-color="#3c6373"/>
+                    </linearGradient>
+                    <linearGradient id="sealBellyQuiz" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#f1f5f9"/>
+                        <stop offset="100%" stop-color="#cbd5e1"/>
+                    </linearGradient>
+                    <radialGradient id="bubbleGradQuiz" cx="35%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="40%" stop-color="#7dd3fc"/>
+                        <stop offset="100%" stop-color="#0284c7"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="116" cy="14" r="3" fill="url(#bubbleGradQuiz)" stroke="#0369a1" stroke-width="0.6"/>
+                <circle cx="110" cy="22" r="3.5" fill="url(#bubbleGradQuiz)" stroke="#0369a1" stroke-width="0.6"/>
+                <circle cx="122" cy="22" r="5" fill="url(#bubbleGradQuiz)" stroke="#0369a1" stroke-width="0.6"/>
+                <circle cx="124" cy="40" r="2.8" fill="url(#bubbleGradQuiz)" stroke="#0369a1" stroke-width="0.6"/>
+                <circle cx="118" cy="78" r="3" fill="url(#bubbleGradQuiz)" stroke="#0369a1" stroke-width="0.6"/>
+                <circle cx="110" cy="90" r="4" fill="url(#bubbleGradQuiz)" stroke="#0369a1" stroke-width="0.6"/>
+                <circle cx="124" cy="102" r="5.5" fill="url(#bubbleGradQuiz)" stroke="#0369a1" stroke-width="0.6"/>
+                <circle cx="126" cy="126" r="2.5" fill="url(#bubbleGradQuiz)" stroke="#0369a1" stroke-width="0.6"/>
+                <circle cx="176" cy="148" r="2.5" fill="url(#bubbleGradQuiz)" stroke="#0369a1" stroke-width="0.6"/>
+                <circle cx="185" cy="158" r="3.5" fill="url(#bubbleGradQuiz)" stroke="#0369a1" stroke-width="0.6"/>
+                <circle cx="112" cy="198" r="2.5" fill="url(#bubbleGradQuiz)" stroke="#0369a1" stroke-width="0.6"/>
+                <circle cx="126" cy="196" r="2.5" fill="url(#bubbleGradQuiz)" stroke="#0369a1" stroke-width="0.6"/>
+                <circle cx="118" cy="208" r="5" fill="url(#bubbleGradQuiz)" stroke="#0369a1" stroke-width="0.6"/>
+                <g>
+                    <path d="M84,118 C82,102 82,88 86,84 C94,86 102,98 104,116 Z" fill="#477080" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M40,68 C32,104 40,148 64,174 C88,194 122,196 146,184 L144,172 C118,176 86,166 66,142 C48,118 42,92 40,68 Z" fill="url(#sealBellyQuiz)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M74,10 C64,18 54,44 46,68 C36,96 42,134 62,158 C82,182 118,184 144,174 C148,184 156,192 166,188 C176,184 180,174 176,168 C174,162 164,154 152,148 C138,142 122,144 108,150 C86,144 68,124 62,98 C58,82 62,68 72,62 C88,58 106,52 114,42 C106,38 94,38 82,42 C82,28 80,16 74,10 Z" fill="url(#sealBodyQuiz)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M68,26 L62,48 M74,22 L72,46 M96,44 L80,52" stroke="#1e293b" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+                    <circle cx="52" cy="86" r="3.5" fill="#335563" opacity="0.75"/>
+                    <circle cx="58" cy="104" r="4.5" fill="#335563" opacity="0.75"/>
+                    <circle cx="50" cy="116" r="2.8" fill="#335563" opacity="0.75"/>
+                    <circle cx="68" cy="126" r="5" fill="#335563" opacity="0.75"/>
+                    <circle cx="60" cy="138" r="3.2" fill="#335563" opacity="0.75"/>
+                    <circle cx="82" cy="144" r="4.2" fill="#335563" opacity="0.75"/>
+                    <circle cx="96" cy="154" r="3" fill="#335563" opacity="0.75"/>
+                    <circle cx="114" cy="152" r="4" fill="#335563" opacity="0.75"/>
+                    <path d="M62,144 C44,144 26,134 14,122 C12,126 16,134 22,138 C16,140 16,146 24,148 C18,152 20,156 28,156 C42,158 56,156 68,152 Z" fill="url(#sealBodyQuiz)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M24,138 L44,146 M26,147 L46,150" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+                    <path d="M142,172 C140,184 146,192 156,190 C162,188 164,180 162,174 Z" fill="#7f1d1d" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M144,182 Q151,178 156,184 Q152,190 145,188 Z" fill="#fb7185"/>
+                    <ellipse cx="168" cy="166" rx="5.5" ry="3.8" transform="rotate(-15 168 166)" fill="#fb7185" stroke="#1e293b" stroke-width="1.6"/>
+                    <ellipse cx="166.5" cy="164.8" rx="2" ry="1" fill="#ffffff" opacity="0.7"/>
+                    <path d="M174,168 Q184,166 190,168 M173,171 Q182,172 188,175 M162,172 Q160,180 158,186 M166,172 Q165,180 164,186" fill="none" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/>
+                    <ellipse cx="144" cy="154" rx="5.5" ry="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+                    <ellipse cx="145.5" cy="154.5" rx="3.5" ry="4.8" fill="#0284c7"/>
+                    <ellipse cx="145.5" cy="154.5" rx="2" ry="3" fill="#0f172a"/>
+                    <circle cx="144.2" cy="152" r="1.4" fill="#ffffff"/>
+                    <ellipse cx="161" cy="154" rx="5.5" ry="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+                    <ellipse cx="162.5" cy="154.5" rx="3.5" ry="4.8" fill="#0284c7"/>
+                    <ellipse cx="162.5" cy="154.5" rx="2" ry="3" fill="#0f172a"/>
+                    <circle cx="161.2" cy="152" r="1.4" fill="#ffffff"/>
+                </g>
+                <g>
+                    <path d="M184,84 C166,86 154,98 150,114 C158,114 168,108 182,102 Z" fill="#477080" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M164,46 C182,54 192,76 194,106 C196,138 194,174 188,200 L204,200 C216,170 220,132 214,96 C208,64 190,42 164,46 Z" fill="url(#sealBellyQuiz)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M132,48 C128,42 132,34 140,32 C146,20 162,12 180,16 C204,22 224,52 232,88 C240,126 234,170 218,206 C224,220 220,234 206,242 C202,244 198,238 200,232 C194,238 188,236 190,228 C184,232 180,226 184,218 C172,222 158,222 150,214 C154,204 168,196 188,196 C204,168 208,132 204,98 C200,68 184,48 164,46 C156,54 146,58 136,54 C132,52 130,50 132,48 Z" fill="url(#sealBodyQuiz)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M198,214 L190,228 M204,216 L200,232 M186,206 L166,212" stroke="#1e293b" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+                    <circle cx="182" cy="24" r="3.2" fill="#335563" opacity="0.75"/>
+                    <circle cx="196" cy="34" r="4.5" fill="#335563" opacity="0.75"/>
+                    <circle cx="186" cy="40" r="2.8" fill="#335563" opacity="0.75"/>
+                    <circle cx="212" cy="54" r="4.8" fill="#335563" opacity="0.75"/>
+                    <circle cx="222" cy="76" r="3.8" fill="#335563" opacity="0.75"/>
+                    <circle cx="216" cy="96" r="4.2" fill="#335563" opacity="0.75"/>
+                    <circle cx="226" cy="118" r="3.5" fill="#335563" opacity="0.75"/>
+                    <circle cx="220" cy="144" r="4.5" fill="#335563" opacity="0.75"/>
+                    <circle cx="216" cy="172" r="3.5" fill="#335563" opacity="0.75"/>
+                    <path d="M204,96 C194,108 190,124 190,140 C194,142 198,138 200,132 C202,138 206,138 208,130 C210,136 214,134 214,126 C216,112 214,100 208,92 Z" fill="url(#sealBodyQuiz)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M200,132 L202,114 M208,130 L208,112" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+                    <path d="M162,46 C166,58 164,68 156,70 C150,70 146,62 146,56 Z" fill="#7f1d1d" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M161,58 Q155,56 153,64 Q157,69 162,65 Z" fill="#fb7185"/>
+                    <ellipse cx="134" cy="48" rx="5.5" ry="3.8" transform="rotate(-15 134 48)" fill="#fb7185" stroke="#1e293b" stroke-width="1.6"/>
+                    <ellipse cx="133" cy="46.8" rx="2" ry="1" fill="#ffffff" opacity="0.7"/>
+                    <path d="M128,50 Q120,52 116,54 M130,53 Q124,58 122,62 M140,52 Q144,58 146,64 M144,50 Q148,56 152,60" fill="none" stroke="#1e293b" stroke-width="1.2" stroke-linecap="round"/>
+                    <ellipse cx="138" cy="36" rx="5" ry="6.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+                    <ellipse cx="136.5" cy="36.5" rx="3.2" ry="4.5" fill="#0284c7"/>
+                    <ellipse cx="136.5" cy="36.5" rx="1.8" ry="2.8" fill="#0f172a"/>
+                    <circle cx="135.5" cy="34.2" r="1.3" fill="#ffffff"/>
+                    <ellipse cx="154" cy="34" rx="5.5" ry="7" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+                    <ellipse cx="152.5" cy="34.5" rx="3.5" ry="4.8" fill="#0284c7"/>
+                    <ellipse cx="152.5" cy="34.5" rx="2" ry="3" fill="#0f172a"/>
+                    <circle cx="151.2" cy="32" r="1.4" fill="#ffffff"/>
+                </g>
+            </svg>
+        `;
+
+        // رسمة الدلافين الكرتونية لبطاقة تحدي الاستماع السريع
+        const quizDolphinsSvg = `
+            <svg viewBox="20 12 222 224" preserveAspectRatio="xMidYMid meet" class="w-full h-full">
+                <defs>
+                    <linearGradient id="dolphinBodyQuiz" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#6096ba"/>
+                        <stop offset="60%" stop-color="#487c9e"/>
+                        <stop offset="100%" stop-color="#2b5876"/>
+                    </linearGradient>
+                    <linearGradient id="dolphinBellyQuiz" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#e0f2fe"/>
+                        <stop offset="100%" stop-color="#bae6fd"/>
+                    </linearGradient>
+                </defs>
+                <circle cx="48" cy="36" r="4.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                <circle cx="38" cy="48" r="6" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                <circle cx="52" cy="62" r="3.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                <circle cx="195" cy="28" r="4" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                <circle cx="208" cy="40" r="5.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                <circle cx="215" cy="54" r="3.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                <circle cx="42" cy="182" r="3.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                <circle cx="56" cy="196" r="5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                <circle cx="68" cy="212" r="6.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                <circle cx="206" cy="190" r="4" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                <circle cx="218" cy="204" r="5.5" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1"/>
+                <g>
+                    <path d="M108,84 L106,104 C112,106 118,98 120,86 Z" fill="#2b5876" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M56,98 C72,104 92,96 114,84 C138,72 162,76 184,96 L188,88 C164,66 138,62 112,74 C90,84 72,92 56,98 Z" fill="url(#dolphinBellyQuiz)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M56,98 C48,98 44,92 52,86 C58,82 62,76 64,68 C68,48 92,38 116,38 C120,24 130,14 142,14 C138,24 138,34 140,42 C168,48 188,68 198,92 C212,86 226,86 234,94 C224,98 214,102 204,102 C212,110 216,120 212,128 C202,120 194,110 188,98 C168,78 144,72 122,82 C102,92 84,102 64,100 Z" fill="url(#dolphinBodyQuiz)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M54,93 Q70,95 84,88" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M124,78 C126,94 136,106 148,108 C150,100 144,86 134,76 Z" fill="url(#dolphinBodyQuiz)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="88" cy="72" r="5.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+                    <circle cx="87" cy="72" r="3.4" fill="#991b1b"/>
+                    <circle cx="86.5" cy="72" r="1.8" fill="#0f172a"/>
+                    <circle cx="85.5" cy="70.5" r="1.3" fill="#ffffff"/>
+                </g>
+                <g>
+                    <path d="M148,196 L154,218 C162,216 164,204 160,192 Z" fill="#2b5876" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M212,146 C198,162 182,184 156,196 C128,208 98,204 76,184 L82,176 C104,194 130,196 156,184 C180,174 196,154 212,146 Z" fill="url(#dolphinBellyQuiz)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M214,142 C222,140 222,132 212,130 C204,128 198,124 192,120 C180,112 162,118 146,134 C136,124 122,120 112,124 C120,132 124,140 124,148 C104,162 86,166 68,156 C64,144 54,134 44,134 C44,146 48,156 56,164 C48,170 44,180 48,188 C58,184 66,176 72,168 C88,196 122,206 154,194 C180,184 198,164 214,142 Z" fill="url(#dolphinBodyQuiz)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+                    <path d="M214,137 Q198,142 184,148" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M134,174 C132,192 138,208 148,214 C154,206 152,190 144,174 Z" fill="url(#dolphinBodyQuiz)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="176" cy="134" r="5.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+                    <circle cx="177" cy="134" r="3.4" fill="#991b1b"/>
+                    <circle cx="177.5" cy="134" r="1.8" fill="#0f172a"/>
+                    <circle cx="176.2" cy="132.5" r="1.3" fill="#ffffff"/>
+                </g>
+            </svg>
+        `;
+
+        const quizPool = [
+            { en: "I think a seahorse is cute.", ar: "أعتقد أن حصان البحر لطيف.", emoji: "🐴", customSvg: quizSeahorseSvg },
+            { en: "I think sharks are scary.", ar: "أعتقد أن أسماك القرش مخيفة.", emoji: "🦈", customSvg: createQuizSharksSvg('1') },
+            { en: "I don't think whales are fast.", ar: "لا أعتقد أن الحيتان سريعة.", emoji: "🐋", customSvg: createQuizWhaleSvg('1') },
+            { en: "I think dolphins are fast.", ar: "أعتقد أن الدلافين سريعة.", emoji: "🐬", customSvg: quizDolphinsSvg },
+            { en: "I think a walrus is fat.", ar: "أعتقد أن فظ البحر سمين.", emoji: "🦭", customSvg: quizWalrusSvg },
+            { en: "I think seals are cute.", ar: "أعتقد أن الفقمات لطيفة.", emoji: "🦦", customSvg: quizSealsSvg },
+            { en: "I don't think sharks are cute.", ar: "لا أعتقد أن أسماك القرش لطيفة.", emoji: "🦈", customSvg: createQuizSharksSvg('2') },
+            { en: "I think a whale is big.", ar: "أعتقد أن الحوت كبير.", emoji: "🐋", customSvg: createQuizWhaleSvg('2') }
+        ];
+
+        // متغيرات حالة تحدي الاستماع السريع
+        let currentQuizTarget = null;
+        let quizScore = 0;
+        let isQuizTransitioning = false;
+
+        // بناء جولة جديدة في تحدي الاستماع السريع (4 خيارات تتضمن الإجابة الصحيحة)
+        function buildQuizRound(autoSpeak = true) {
+            const container = document.getElementById('quiz-options');
+            if (!container) return;
+
+            const candidates = currentQuizTarget
+                ? quizPool.filter(item => item.en !== currentQuizTarget.en)
+                : quizPool;
+            currentQuizTarget = candidates[Math.floor(Math.random() * candidates.length)];
+
+            const distractors = quizPool
+                .filter(item => item.en !== currentQuizTarget.en)
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 3);
+            const roundOptions = [currentQuizTarget, ...distractors].sort(() => Math.random() - 0.5);
+
+            container.innerHTML = '';
+            roundOptions.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'bg-white hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-400 rounded-2xl p-4 flex items-center gap-3 text-left transition shadow-sm cursor-pointer';
+                btn.setAttribute('dir', 'ltr');
+
+                const iconContent = item.customSvg ? item.customSvg : item.emoji;
+                btn.innerHTML = `
+                    <span class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-sky-50 border border-sky-100 flex items-center justify-center text-3xl shrink-0 p-1">${iconContent}</span>
+                    <div class="flex-1 min-w-0">
+                        <div class="en-text font-extrabold text-sm sm:text-base text-slate-800 leading-snug">${item.en}</div>
+                        <div dir="rtl" class="text-xs font-bold text-slate-500 text-right mt-1">${item.ar}</div>
+                    </div>
+                `;
+                btn.onclick = () => checkQuizAnswer(item, btn);
+                container.appendChild(btn);
+            });
+
+            if (autoSpeak) {
+                playQuizPrompt();
+            }
+        }
+
+        function playQuizPrompt() {
+            if (!currentQuizTarget) buildQuizRound(false);
+            const hintEl = document.getElementById('quiz-hint');
+            if (hintEl) hintEl.textContent = 'Listen carefully and choose the matching sentence...';
+            speakText(currentQuizTarget.en);
+        }
+
+        async function checkQuizAnswer(selectedItem, btnElement) {
+            if (isQuizTransitioning || !currentQuizTarget) return;
+
+            const feedback = document.getElementById('quiz-feedback');
+            if (!feedback) return;
+
+            feedback.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'border-emerald-300', 'bg-rose-100', 'text-rose-800', 'border-rose-300');
+            btnElement.classList.remove('shake');
+
+            if (selectedItem.en === currentQuizTarget.en) {
+                stopAudio();
+                isQuizTransitioning = true;
+                const mySession = speechSessionCounter;
+
+                quizScore += 10;
+                const scoreEl = document.getElementById('quiz-score');
+                if (scoreEl) scoreEl.textContent = quizScore;
+
+                feedback.textContent = `ممتاز يا بطل! إجابة صحيحة: ${selectedItem.en}`;
+                feedback.classList.add('bg-emerald-100', 'text-emerald-800', 'border', 'border-emerald-300');
+                btnElement.classList.add('border-emerald-500', 'bg-emerald-50', 'ring-4', 'ring-emerald-300');
+                showToast('أحسنت! +10 نقاط');
+
+                try {
+                    await speakText(`Great job! ${selectedItem.en}`, null, true);
+                    if (mySession !== speechSessionCounter) return;
+
+                    await new Promise(res => {
+                        const nextTimer = setTimeout(res, 750);
+                        activeTimeouts.push(nextTimer);
+                    });
+                    if (mySession !== speechSessionCounter) return;
+
+                    feedback.classList.add('hidden');
+                    isQuizTransitioning = false;
+                    buildQuizRound(true);
+                } finally {
+                    if (mySession === speechSessionCounter) {
+                        isQuizTransitioning = false;
+                    }
+                }
+            } else {
+                btnElement.classList.add('shake');
+                feedback.textContent = 'حاول مرة أخرى! استمع للجملة بتركيز.';
+                feedback.classList.add('bg-rose-100', 'text-rose-800', 'border', 'border-rose-300');
+                speakText('Try again! Listen carefully.');
+            }
+        }
+
+        // ==========================================
+        // نظام الصوت التعليمي الهادئ للمعلمة (مطابق 100% للملف السابق)
+        // ==========================================
+        let preferMaleTeacher = false;
+        let isSlowTrainingMode = false;
+        let isSequencePlaying = false;
+        let activeTimeouts = [];
+        let speechSessionCounter = 0;
+
+        function getCurrentSpeechRate() {
+            return isSlowTrainingMode ? 0.65 : 0.76;
+        }
+
+        function showLiveReadingToast(txt, customRate = null, highlightWordIndex = -1) {
+            const toast = document.getElementById('liveReadingToast');
+            const wordEl = document.getElementById('toastWord');
+            const rateEl = document.getElementById('toastRateLabel');
+            const activeRate = customRate !== null ? customRate : getCurrentSpeechRate();
+            if (rateEl) {
+                rateEl.innerText = highlightWordIndex >= 0
+                    ? `Word-by-Word Calm Voice (${activeRate}x):`
+                    : `Calm Educational Voice (${activeRate}x):`;
+            }
+            if (wordEl) {
+                if (highlightWordIndex >= 0) {
+                    const words = txt.trim().split(/\s+/).filter(Boolean);
+                    wordEl.textContent = '';
+                    words.forEach((w, idx) => {
+                        const span = document.createElement('span');
+                        span.textContent = w;
+                        span.className = idx === highlightWordIndex
+                            ? 'inline-block mx-1 text-amber-300 underline decoration-2 underline-offset-4 scale-105 transition-all'
+                            : 'inline-block mx-1 text-slate-400 transition-all';
+                        wordEl.appendChild(span);
+                    });
+                } else {
+                    wordEl.innerText = txt;
+                }
+            }
+            if (toast) {
+                toast.classList.remove('opacity-0', 'translate-y-8');
+                toast.classList.add('opacity-100', 'translate-y-0');
+            }
+        }
+
+        function hideLiveReadingToast() {
+            const toast = document.getElementById('liveReadingToast');
+            if (toast) {
+                toast.classList.add('opacity-0', 'translate-y-8');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }
+        }
+
+        function toggleSpeechSpeed() {
+            isSlowTrainingMode = !isSlowTrainingMode;
+            const speedLabel = document.getElementById('speed-label');
+            if (speedLabel) {
+                speedLabel.textContent = isSlowTrainingMode ? "بطيء جداً (0.65x)" : "هادئ (0.76x)";
+            }
+            showToast(isSlowTrainingMode ? "تم تفعيل النطق البطيء جداً للتدريب!" : "تم تفعيل الصوت التعليمي الهادئ (0.76x)!");
+        }
+
+        function changeTeacherVoice(voiceMode) {
+            preferMaleTeacher = (voiceMode === 'calm-male');
+            stopAudio();
+            speakText("Hello! Let's read calmly together.");
+            showToast(preferMaleTeacher ? "تم تفعيل صوت المعلم الهادئ" : "تم تفعيل صوت المعلمة الهادئة");
+        }
+
+        function findCalmEducationalVoice(voicesList, preferMale = false) {
+            if (!voicesList || voicesList.length === 0) return null;
+            const enVoices = voicesList.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            const pool = enVoices.length > 0 ? enVoices : voicesList;
+
+            const femalePriority = [
+                'emma online (natural)',
+                'ava online (natural)',
+                'jenny online (natural)',
+                'aria online (natural)',
+                'michelle online (natural)',
+                'ana online (natural)',
+                'clara online (natural)',
+                'sonia online (natural)',
+                'google uk english female',
+                'google us english',
+                'samantha',
+                'karen',
+                'moira',
+                'tessa'
+            ];
+
+            const malePriority = [
+                'william multilingual',
+                'william online (natural)',
+                'andrew online (natural)',
+                'liam online (natural)',
+                'ryan online (natural)',
+                'daniel',
+                'david',
+                'mark'
+            ];
+
+            const listToCheck = preferMale ? [...malePriority, ...femalePriority] : [...femalePriority, ...malePriority];
+            for (const key of listToCheck) {
+                const match = pool.find(v => v.name.toLowerCase().includes(key));
+                if (match) return match;
+            }
+            return pool[0] || null;
+        }
+
+        function setSpeakingUI(isSpeaking) {
+            const pulse = document.getElementById('teacher-pulse');
+            const stopBtn = document.getElementById('stop-audio-btn');
+
+            if (isSpeaking) {
+                if (pulse) pulse.classList.remove('hidden');
+                if (stopBtn) stopBtn.classList.remove('hidden');
+            } else {
+                if (pulse) pulse.classList.add('hidden');
+                if (stopBtn) stopBtn.classList.add('hidden');
+            }
+        }
+
+        function clearHighlights() {
+            document.querySelectorAll('.active-reading-box').forEach(el => {
+                el.classList.remove('active-reading-box');
+            });
+            document.querySelectorAll('.active-reading-text').forEach(el => {
+                el.classList.remove('active-reading-text');
+            });
+        }
+
+        function highlightCardById(cardId) {
+            clearHighlights();
+            if (!cardId) return;
+            const el = document.getElementById(cardId);
+            if (!el) return;
+            el.classList.add('active-reading-box');
+            const innerText = el.querySelector('.sentence-text');
+            if (innerText) innerText.classList.add('active-reading-text');
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function highlightSentence(text) {
+            clearHighlights();
+            if (!text) return;
+
+            const normalizedTarget = text.trim().replace(/\s+/g, ' ');
+            const speakElements = document.querySelectorAll('[data-speak]');
+
+            for (const el of speakElements) {
+                const attrText = (el.getAttribute('data-speak') || '').trim().replace(/\s+/g, ' ');
+                if (attrText === normalizedTarget) {
+                    if (el.classList.contains('sentence-box')) {
+                        el.classList.add('active-reading-box');
+                        const innerText = el.querySelector('.sentence-text');
+                        if (innerText) innerText.classList.add('active-reading-text');
+                    } else {
+                        el.classList.add('active-reading-text');
+                    }
+                    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    break;
+                }
+            }
+        }
+
+        function stopAudio() {
+            isSequencePlaying = false;
+            isQuizTransitioning = false;
+            speechSessionCounter++;
+            activeTimeouts.forEach(t => {
+                clearTimeout(t);
+                clearInterval(t);
+            });
+            activeTimeouts = [];
+
+            if ('speechSynthesis' in window) {
+                try {
+                    window.speechSynthesis.cancel();
+                } catch (e) {}
+            }
+            clearHighlights();
+            hideLiveReadingToast();
+            setSpeakingUI(false);
+        }
+
+        function speakText(text, btnElement = null, keepSequenceState = false, highlightCardId = null, customRate = null, spokenTextOverride = null, activeWordIndex = -1) {
+            return new Promise((resolve) => {
+                if (!keepSequenceState) {
+                    stopAudio();
+                }
+
+                const mySession = speechSessionCounter;
+                const rate = customRate !== null ? customRate : getCurrentSpeechRate();
+                const pitch = preferMaleTeacher ? 0.94 : 1.04;
+                const textToSpeak = spokenTextOverride || text;
+
+                if (highlightCardId) {
+                    highlightCardById(highlightCardId);
+                } else if (btnElement) {
+                    clearHighlights();
+                    btnElement.classList.add('active-reading-box');
+                } else {
+                    highlightSentence(text);
+                }
+                showLiveReadingToast(text, rate, activeWordIndex);
+                setSpeakingUI(true);
+
+                let finished = false;
+                let safetyTimer = null;
+                const finishOnce = () => {
+                    if (finished) return;
+                    finished = true;
+                    if (safetyTimer) clearTimeout(safetyTimer);
+                    if (!keepSequenceState && mySession === speechSessionCounter) {
+                        clearHighlights();
+                        hideLiveReadingToast();
+                        setSpeakingUI(false);
+                    }
+                    resolve();
+                };
+
+                const words = textToSpeak.trim().split(/\s+/).filter(Boolean).length;
+                const safetyMs = Math.max(3000, Math.round((words / rate) * 850) + 2200);
+                safetyTimer = setTimeout(finishOnce, safetyMs);
+                activeTimeouts.push(safetyTimer);
+
+                if (!('speechSynthesis' in window)) {
+                    return;
+                }
+
+                const startTimer = setTimeout(() => {
+                    if (mySession !== speechSessionCounter || finished) return;
+                    try {
+                        const voices = window.speechSynthesis.getVoices();
+                        const chosenVoice = findCalmEducationalVoice(voices, preferMaleTeacher);
+
+                        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+                        window.activeUtteranceRef = utterance;
+                        if (chosenVoice) {
+                            utterance.voice = chosenVoice;
+                            utterance.lang = chosenVoice.lang || 'en-US';
+                        } else {
+                            utterance.lang = 'en-US';
+                        }
+                        utterance.rate = rate;
+                        utterance.pitch = pitch;
+                        utterance.volume = 1.0;
+
+                        utterance.onend = finishOnce;
+                        utterance.onerror = (err) => {
+                            if (err && (err.error === 'canceled' || err.error === 'interrupted')) return;
+                            finishOnce();
+                        };
+
+                        window.speechSynthesis.speak(utterance);
+                    } catch (e) {
+                        finishOnce();
+                    }
+                }, 50);
+                activeTimeouts.push(startTimer);
+            });
+        }
+
+        // قراءة الجملة كاملة بشكل متصل وهادئ دون تقطيع كلمةً بكلمة
+        function speakSlowSentence(displayText, spokenText = null, btnElement = null) {
+            const calmRate = isSlowTrainingMode ? 0.60 : 0.72;
+            return speakText(displayText, btnElement, false, null, calmRate, displayText, -1);
+        }
+
+        async function speakSequence(sentences) {
+            stopAudio();
+            isSequencePlaying = true;
+            const mySession = speechSessionCounter;
+
+            try {
+                for (let i = 0; i < sentences.length; i++) {
+                    if (!isSequencePlaying || mySession !== speechSessionCounter) break;
+
+                    await speakText(sentences[i], null, true);
+
+                    if (!isSequencePlaying || mySession !== speechSessionCounter) break;
+                    if (i < sentences.length - 1) {
+                        await new Promise(res => {
+                            const pauseTimer = setTimeout(res, 420);
+                            activeTimeouts.push(pauseTimer);
+                        });
+                    }
+                }
+            } finally {
+                if (mySession === speechSessionCounter) {
+                    isSequencePlaying = false;
+                    clearHighlights();
+                    hideLiveReadingToast();
+                    setSpeakingUI(false);
+                }
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            if (!toast || !toastText) return;
+
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
+        window.onload = function () {
+            renderSentenceBuilder();
+            buildQuizRound(false);
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+                window.speechSynthesis.onvoiceschanged = () => {
+                    window.speechSynthesis.getVoices();
+                };
+            }
+        };
+    </script>
+</body>
+</html>
